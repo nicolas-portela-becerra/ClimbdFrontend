@@ -1,0 +1,63 @@
+{
+  "title": "Mapear presas",
+  "close": "Cerrar",
+  "photoLabel": "Foto del muro con los contornos de las presas",
+  "hint": {
+    "idle": "Toca una presa para seleccionarla, arrastra sus esquinas o toca un punto pequeño de un borde para añadir una esquina.",
+    "drawing": "Toca alrededor de la presa para trazar su contorno. Toca el primer punto para cerrarlo."
+  },
+  "stale": "Estos contornos se dibujaron en la foto anterior. Ajústalos y guarda para volver a activarlos.",
+  "count_one": "{{count}} presa",
+  "count_other": "{{count}} presas",
+  "actions": {
+    "newHold": "Nueva presa",
+    "undo": "Deshacer",
+    "undoPoint": "Quitar punto",
+    "cancel": "Cancelar",
+    "done": "Hecho",
+    "save": "Guardar"
+  },
+  "canvas": {
+    "delete": "Borrar presa"
+  },
+  "saved": "Mapa de presas guardado",
+  "errors": {
+    "conflict": "Otra persona está mapeando este muro ahora. Tus cambios se conservan en este dispositivo.",
+    "forbidden": "No tienes permiso para mapear este muro",
+    "invalid": "Algún contorno no es válido",
+    "network": "No se puede conectar con el servidor. Revisa tu conexión",
+    "unknown": "Algo salió mal. Inténtalo de nuevo"
+  },
+  "draft": {
+    "title": "¿Recuperar el trabajo sin guardar?",
+    "message": "Tienes contornos sin guardar de este muro de una sesión anterior.",
+    "messageChanged": "Alguien guardó este mapa después de este borrador. Si lo restauras y guardas, reemplazarás sus contornos.",
+    "restore": "Recuperar",
+    "discard": "Descartar"
+  },
+  "leave": {
+    "title": "¿Salir sin guardar?",
+    "message": "Tus cambios solo se conservan en este dispositivo hasta que guardes.",
+    "stay": "Quedarme",
+    "leave": "Salir"
+  },
+  "forbidden": {
+    "title": "Sin acceso",
+    "message": "Solo el personal del gimnasio puede mapear presas.",
+    "back": "Volver"
+  },
+  "lost": "Otra persona está mapeando este muro ahora. No puedes guardar; tus cambios se conservan en este dispositivo.",
+  "taken": {
+    "title": "Muro en uso",
+    "message": "{{name}} está mapeando este muro. Solo una persona puede mapearlo a la vez; inténtalo cuando termine.",
+    "messageUnknown": "Alguien está mapeando este muro. Solo una persona puede mapearlo a la vez; inténtalo cuando termine.",
+    "retry": "Reintentar"
+  },
+  "paused": {
+    "title": "Mapeo en pausa",
+    "saving": "Guardando tus contornos…",
+    "saved": "Saliste del editor, así que tus contornos se guardaron y el muro queda libre para otros.",
+    "kept": "Saliste del editor, pero no se pudieron guardar los contornos. Se conservan en este dispositivo.",
+    "resume": "Seguir mapeando"
+  }
+}

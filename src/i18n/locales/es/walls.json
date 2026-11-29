@@ -39,11 +39,19 @@
   "menu": {
     "label": "Opciones del muro",
     "edit": "Editar",
-    "delete": "Borrar"
+    "delete": "Borrar",
+    "mapHolds": "Mapear muro"
   },
   "edit": {
     "title": "Editar muro",
-    "submit": "Guardar"
+    "submit": "Guardar",
+    "photoWarning": {
+      "title": "¿Cambiar la foto?",
+      "withBoulders": "Los {{count}} bloques de este muro quedarán desajustados en la foto nueva, y el mapa de presas se desactivará hasta que se rehaga.",
+      "mapOnly": "El mapa de presas se desactivará hasta que se ajuste a la foto nueva.",
+      "cancel": "Volver",
+      "continue": "Continuar"
+    }
   },
   "delete": {
     "title": "¿Borrar muro?",

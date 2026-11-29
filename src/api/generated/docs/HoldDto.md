@@ -12,6 +12,7 @@ Name | Type
 `coordY` | number
 `radiusRatio` | number
 `color` | number
+`wallHoldId` | number
 
 ## Example
 
@@ -26,6 +27,7 @@ const example = {
   "coordY": null,
   "radiusRatio": null,
   "color": null,
+  "wallHoldId": null,
 } satisfies HoldDto
 
 console.log(example)

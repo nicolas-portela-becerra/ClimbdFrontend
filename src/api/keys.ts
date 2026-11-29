@@ -27,5 +27,6 @@ export const qk = {
     detail: (wallImageId: number) => [...qk.walls.all, 'detail', wallImageId] as const,
     thumbnail: (wallImageId: number) => [...qk.walls.all, 'thumbnail', wallImageId] as const,
     data: (wallImageId: number) => [...qk.walls.all, 'data', wallImageId] as const,
+    holds: (wallImageId: number) => [...qk.walls.all, 'holds', wallImageId] as const,
   },
 }

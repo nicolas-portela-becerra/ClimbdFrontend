@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { CompetitionBoulderDto } from '@api'
+import { useWallHoldMap } from '@/api/queries/useWallHoldMap'
 import { useWallImageData } from '@/api/queries/useWallImageBlob'
 import { BackIcon, ChevronIcon, MinusIcon, PlusIcon } from '@/shared/icons'
 import { cn } from '@/shared/lib/cn'
@@ -39,6 +40,7 @@ export function CompetitionBoulderViewer({
   if (boulder && boulder !== shown) setShown(boulder)
 
   const wall = useWallImageData(shown?.wallImageId ?? 0)
+  const holdMap = useWallHoldMap(shown?.wallImageId ?? 0, shown?.wallImageId !== undefined)
   const entry = useEntry(userId, competitionId)
   const boulderId = shown?.id ?? 0
   const log = logOf(entry, boulderId)
@@ -59,6 +61,7 @@ export function CompetitionBoulderViewer({
               width={wall.data.width}
               height={wall.data.height}
               holds={shown?.holds ?? []}
+              map={holdMap.data}
               label={t('viewer.photoLabel', { name: shown?.name ?? '' })}
             />
           ) : null}

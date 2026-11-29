@@ -16,6 +16,8 @@ export function useUpdateWallImage(gymId: number) {
         queryClient.invalidateQueries({ queryKey: qk.walls.detail(wallImageId) }),
         queryClient.invalidateQueries({ queryKey: qk.walls.thumbnail(wallImageId) }),
         queryClient.invalidateQueries({ queryKey: qk.walls.data(wallImageId) }),
+        // A new photo makes the hold map stale.
+        queryClient.invalidateQueries({ queryKey: qk.walls.holds(wallImageId) }),
       ]),
   })
 }

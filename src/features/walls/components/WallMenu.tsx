@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useNavigate } from 'react-router-dom'
 import type { WallImageSummary } from '@api'
 import { useDeleteWallImage } from '@/api/queries/useDeleteWallImage'
 import { useToast } from '@/shared/hooks/useToast'
@@ -15,6 +16,7 @@ export function WallMenu({ wall, gymId, className }: WallMenuProps) {
   const { t } = useTranslation('walls')
   const { showError } = useToast()
   const remove = useDeleteWallImage(gymId)
+  const navigate = useNavigate()
   const [editing, setEditing] = useState(false)
   const [confirming, setConfirming] = useState(false)
 
@@ -38,6 +40,10 @@ export function WallMenu({ wall, gymId, className }: WallMenuProps) {
         buttonClassName="bg-ground"
         items={[
           { label: t('menu.edit'), onSelect: () => setEditing(true) },
+          {
+            label: t('menu.mapHolds'),
+            onSelect: () => void navigate(`/gyms/${gymId}/walls/${wallId}/holds`),
+          },
           { label: t('menu.delete'), onSelect: () => setConfirming(true), destructive: true },
         ]}
       />
