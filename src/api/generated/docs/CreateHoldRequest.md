@@ -10,6 +10,7 @@ Name | Type
 `coordY` | number
 `radiusRatio` | number
 `color` | number
+`wallHoldId` | number
 
 ## Example
 
@@ -22,6 +23,7 @@ const example = {
   "coordY": null,
   "radiusRatio": null,
   "color": null,
+  "wallHoldId": null,
 } satisfies CreateHoldRequest
 
 console.log(example)

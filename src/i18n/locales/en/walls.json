@@ -39,11 +39,19 @@
   "menu": {
     "label": "Wall options",
     "edit": "Edit",
-    "delete": "Delete"
+    "delete": "Delete",
+    "mapHolds": "Map wall"
   },
   "edit": {
     "title": "Edit wall",
-    "submit": "Save"
+    "submit": "Save",
+    "photoWarning": {
+      "title": "Change the photo?",
+      "withBoulders": "The {{count}} boulders of this wall will be out of place on the new photo, and the hold map will be turned off until it is redrawn.",
+      "mapOnly": "The hold map will be turned off until it is adjusted to the new photo.",
+      "cancel": "Back",
+      "continue": "Continue"
+    }
   },
   "delete": {
     "title": "Delete wall?",

@@ -35,6 +35,10 @@ export interface CreateHoldRequest {
      * 
      */
     color?: number;
+    /**
+     * Mapped hold of the wall this hold follows. Must belong to the boulder's wall
+     */
+    wallHoldId?: number;
 }
 
 /**
@@ -61,6 +65,7 @@ export function CreateHoldRequestFromJSONTyped(json: any, ignoreDiscriminator: b
         'coordY': json['coordY'],
         'radiusRatio': json['radiusRatio'],
         'color': json['color'] == null ? undefined : json['color'],
+        'wallHoldId': json['wallHoldId'] == null ? undefined : json['wallHoldId'],
     };
 }
 
@@ -79,6 +84,7 @@ export function CreateHoldRequestToJSONTyped(value?: CreateHoldRequest | null, i
         'coordY': value['coordY'],
         'radiusRatio': value['radiusRatio'],
         'color': value['color'],
+        'wallHoldId': value['wallHoldId'],
     };
 }
 

@@ -5,6 +5,7 @@ import {
   Configuration,
   GymsApi,
   UsersApi,
+  WallHoldsApi,
   WallImagesApi,
   type Middleware,
 } from '@api'
@@ -62,6 +63,7 @@ export const authApi = new AuthApi(config)
 export const usersApi = new UsersApi(config)
 export const gymsApi = new GymsApi(config)
 export const wallImagesApi = new WallImagesApi(config)
+export const wallHoldsApi = new WallHoldsApi(config)
 export const bouldersApi = new BouldersApi(config)
 export const competitionsApi = new CompetitionsApi(config)
 

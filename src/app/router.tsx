@@ -57,6 +57,10 @@ export const router = createBrowserRouter([
                 path: '/gyms/:gymId/walls/:wallId',
                 lazy: page(() => import('@/routes/wall-boulders')),
               },
+              {
+                path: '/gyms/:gymId/walls/:wallId/holds',
+                lazy: page(() => import('@/routes/wall-holds')),
+              },
               { path: '/me', lazy: page(() => import('@/routes/profile')) },
               {
                 element: <RequireRole role={UserDtoRoleEnum.Admin} />,

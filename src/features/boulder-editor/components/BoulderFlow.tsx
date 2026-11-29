@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { useWallHoldMap } from '@/api/queries/useWallHoldMap'
 import { useToast } from '@/shared/hooks/useToast'
+import { WallHoldMapStatusEnum } from '@api'
 import { FINISH_ROLE, HAND_ROLE, START_ROLE } from '@/shared/lib/holds'
 import { Button } from '@/shared/ui/Button'
 import { ModalHeader } from '@/shared/ui/ModalPanel'
@@ -47,10 +49,26 @@ export function BoulderFlow({
   const { t } = useTranslation('editor')
   const { showError } = useToast()
   const editor = useHoldEditor(initialHolds)
+  const holdMap = useWallHoldMap(wallImageId)
+  // A stale map is ignored: every hold stays a circle until the map is saved again.
+  const mapped =
+    holdMap.data?.status === WallHoldMapStatusEnum.Ready ? holdMap.data.holds : undefined
   const [role, setRole] = useState<number>(HAND_ROLE)
+  const [selectedId, setSelectedId] = useState<number | null>(null)
   const [step, setStep] = useState<'holds' | 'details'>('holds')
 
   const counts = countRoles(editor.holds)
+  // Selecting a hold shows its role in the picker; picking another role then changes that hold.
+  const select = (id: number | null) => {
+    setSelectedId(id)
+    const hold = editor.holds.find((h) => h.id === id)
+    if (hold) setRole(hold.role)
+  }
+  const pickRole = (next: number) => {
+    setRole(next)
+    const hold = editor.holds.find((h) => h.id === selectedId)
+    if (hold && hold.role !== next) editor.setRole(hold.id, next)
+  }
   const next = () => {
     const error = validateHolds(editor.holds)
     if (error) showError(t(`holdsError.${error}`))
@@ -75,9 +93,11 @@ export function BoulderFlow({
               wallImageId={wallImageId}
               holds={editor.holds}
               label={t('photoLabel')}
-              role={role}
-              onTap={(point) => {
-                const holds = editor.tap(point, role)
+              selectedId={selectedId}
+              onSelect={select}
+              map={mapped}
+              onTap={(point, link) => {
+                const holds = editor.tap(point, role, link)
                 // A role that just got full can't be used again: switch to hand holds.
                 if (isRoleFull(holds, role)) setRole(HAND_ROLE)
               }}
@@ -116,7 +136,7 @@ export function BoulderFlow({
               role={role}
               counts={counts}
               fullRoles={[START_ROLE, FINISH_ROLE].filter((r) => isRoleFull(editor.holds, r))}
-              onChange={setRole}
+              onChange={pickRole}
             />
             <Button variant="primary" onClick={next} className="mt-3">
               {t('actions.next')}

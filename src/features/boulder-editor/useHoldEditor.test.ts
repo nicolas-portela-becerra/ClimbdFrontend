@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { UpdateBoulderRequestToJSON } from '@api'
-import { FINISH_ROLE, HAND_ROLE, START_ROLE } from '@/shared/lib/holds'
+import { FINISH_ROLE, FOOT_ROLE, HAND_ROLE, START_ROLE } from '@/shared/lib/holds'
 import {
   clampRadius,
   findHold,
@@ -21,6 +21,19 @@ describe('tapHolds', () => {
   it('adds a hold with the selected role', () => {
     const holds = tapHolds([], { x: 0.2, y: 0.3 }, START_ROLE, 7)
     expect(holds).toEqual([{ id: 7, x: 0.2, y: 0.3, r: 0.045, role: START_ROLE }])
+  })
+})
+
+describe('mapped holds', () => {
+  it('a tap on a mapped hold keeps its circle and carries wallHoldId into the payloads', () => {
+    const [linked] = tapHolds([], { x: 0.3, y: 0.3 }, HAND_ROLE, 1, { wallHoldId: 42, r: 0.03 })
+    expect(linked).toMatchObject({ x: 0.3, y: 0.3, r: 0.03, wallHoldId: 42 })
+    expect(toCreateHoldPayload(linked!).wallHoldId).toBe(42)
+    expect(toUpdateHoldPayload(linked!, 5).wallHoldId).toBe(42)
+    expect(
+      holdsFromDto([{ coordX: 0.3, coordY: 0.3, radiusRatio: 0.03, wallHoldId: 42 }])[0]
+        ?.wallHoldId,
+    ).toBe(42)
   })
 })
 
@@ -136,6 +149,20 @@ describe('findHold / clampRadius', () => {
   it('lets small holds be grabbed from a little farther away', () => {
     const tiny = [{ ...holds[0]!, r: 0.02 }]
     expect(findHold(tiny, { x: 0.53, y: 0.5 }, photo)).toBe(0) // 30 px away, under the 40 px minimum
+  })
+
+  it('picks the smallest of overlapping holds, using outlines for linked holds', () => {
+    const big = { id: 1, x: 0.5, y: 0.5, r: 0.1, role: HAND_ROLE, wallHoldId: 7 }
+    const small = { id: 2, x: 0.5, y: 0.5, r: 0.02, role: FOOT_ROLE }
+    const outline = [
+      [0.4, 0.45],
+      [0.6, 0.45],
+      [0.6, 0.55],
+      [0.4, 0.55],
+    ]
+    const outlineOf = (h: EditorHold) => (h.wallHoldId === 7 ? outline : undefined)
+    expect(findHold([big, small], { x: 0.5, y: 0.5 }, photo, outlineOf)).toBe(1)
+    expect(findHold([big, small], { x: 0.58, y: 0.5 }, photo, outlineOf)).toBe(0)
   })
 
   it('keeps the radius between the minimum and maximum', () => {

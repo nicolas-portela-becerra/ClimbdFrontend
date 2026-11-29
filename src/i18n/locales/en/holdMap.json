@@ -1,0 +1,63 @@
+{
+  "title": "Map holds",
+  "close": "Close",
+  "photoLabel": "Wall photo with hold outlines",
+  "hint": {
+    "idle": "Tap a hold to select it, drag its corners, or tap a small dot on an edge to add a corner.",
+    "drawing": "Tap around the hold to trace its outline. Tap the first point to close it."
+  },
+  "stale": "These outlines were drawn on the previous photo. Adjust them and save to turn them back on.",
+  "count_one": "{{count}} hold",
+  "count_other": "{{count}} holds",
+  "actions": {
+    "newHold": "New hold",
+    "undo": "Undo",
+    "undoPoint": "Undo point",
+    "cancel": "Cancel",
+    "done": "Done",
+    "save": "Save"
+  },
+  "canvas": {
+    "delete": "Delete hold"
+  },
+  "saved": "Hold map saved",
+  "errors": {
+    "conflict": "Someone else is mapping this wall now. Your changes are kept on this device.",
+    "forbidden": "You don't have permission to map this wall",
+    "invalid": "Some outline is not valid",
+    "network": "Can't reach the server. Check your connection",
+    "unknown": "Something went wrong. Try again"
+  },
+  "draft": {
+    "title": "Restore unsaved work?",
+    "message": "You have unsaved outlines for this wall from an earlier session.",
+    "messageChanged": "Someone saved this map after this draft. Restoring it and saving will replace their outlines.",
+    "restore": "Restore",
+    "discard": "Discard"
+  },
+  "leave": {
+    "title": "Leave without saving?",
+    "message": "Your changes are only kept on this device until you save.",
+    "stay": "Stay",
+    "leave": "Leave"
+  },
+  "forbidden": {
+    "title": "No access",
+    "message": "Only the gym's staff can map holds.",
+    "back": "Back"
+  },
+  "lost": "Someone else is mapping this wall now. You can't save; your changes are kept on this device.",
+  "taken": {
+    "title": "Wall in use",
+    "message": "{{name}} is mapping this wall. Only one person can map it at a time; try again when they finish.",
+    "messageUnknown": "Someone is mapping this wall. Only one person can map it at a time; try again when they finish.",
+    "retry": "Try again"
+  },
+  "paused": {
+    "title": "Mapping paused",
+    "saving": "Saving your outlines…",
+    "saved": "You left the editor, so your outlines were saved and the wall is free for others.",
+    "kept": "You left the editor, but the outlines couldn't be saved. They are kept on this device.",
+    "resume": "Continue mapping"
+  }
+}

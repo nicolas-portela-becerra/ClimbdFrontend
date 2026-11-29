@@ -33,6 +33,8 @@ type ZoomPanProps = {
   controls?: ReactNode
   // Double tap (or double click) toggles the zoom. Off where quick repeated taps do something else.
   doubleTapZoom?: boolean
+  // Highest zoom; the hold map editor needs more to reach small foot chips.
+  maxScale?: number
 }
 
 // Zoom and pan for whatever it wraps (the wall photo): pinch, drag, wheel / trackpad, double tap and
@@ -45,6 +47,7 @@ export function ZoomPan({
   zoomButtons = true,
   controls,
   doubleTapZoom = true,
+  maxScale = MAX_SCALE,
 }: ZoomPanProps) {
   const { t } = useTranslation()
   const containerRef = useRef<HTMLDivElement>(null)
@@ -97,12 +100,13 @@ export function ZoomPan({
           event.clientY - rect.top,
           rect.width,
           rect.height,
+          maxScale,
         ),
       )
     }
     element.addEventListener('wheel', onWheel, { passive: false })
     return () => element.removeEventListener('wheel', onWheel)
-  }, [])
+  }, [maxScale])
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
@@ -146,6 +150,7 @@ export function ZoomPan({
           before.center.y - top,
           width,
           height,
+          maxScale,
         )
         return panBy(
           zoomed,
@@ -153,6 +158,7 @@ export function ZoomPan({
           pinch.center.y - before.center.y,
           width,
           height,
+          maxScale,
         )
       })
       return
@@ -163,7 +169,9 @@ export function ZoomPan({
     if (Math.hypot(next.x - start.x, next.y - start.y) > DRAG_THRESHOLD) {
       dragged.current = true
     }
-    setView((current) => panBy(current, next.x - previous.x, next.y - previous.y, width, height))
+    setView((current) =>
+      panBy(current, next.x - previous.x, next.y - previous.y, width, height, maxScale),
+    )
   }
 
   const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
@@ -200,6 +208,7 @@ export function ZoomPan({
           point.y - top,
           width,
           height,
+          maxScale,
         ),
       )
     } else {
@@ -219,7 +228,7 @@ export function ZoomPan({
   const zoomBy = (factor: number) => {
     const { width, height } = size()
     setView((current) =>
-      zoomAt(current, current.scale * factor, width / 2, height / 2, width, height),
+      zoomAt(current, current.scale * factor, width / 2, height / 2, width, height, maxScale),
     )
   }
   const reset = () => setView({ scale: 1, x: 0, y: 0 })
@@ -257,7 +266,7 @@ export function ZoomPan({
             <IconButton
               label={t('zoom.in')}
               onClick={() => zoomBy(BUTTON_STEP)}
-              disabled={view.scale >= MAX_SCALE}
+              disabled={view.scale >= maxScale}
               className="bg-ground disabled:opacity-50"
             >
               <PlusIcon className="size-6" />

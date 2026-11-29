@@ -1,9 +1,12 @@
-import { useActionState, useRef } from 'react'
+import { useActionState, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { WallImageSummary } from '@api'
+import { wallHoldsApi, bouldersApi } from '@/api/client'
 import { useUpdateWallImage } from '@/api/queries/useUpdateWallImage'
 import { useWallImageData } from '@/api/queries/useWallImageBlob'
+import { WallHoldMapStatusEnum } from '@api'
 import { Button } from '@/shared/ui/Button'
+import { ConfirmDialog } from '@/shared/ui/ConfirmDialog'
 import { ModalHeader, ModalPanel } from '@/shared/ui/ModalPanel'
 import { TextField } from '@/shared/ui/TextField'
 import { editErrorKey, validateWallName, type UploadFormState } from '../actions'
@@ -44,6 +47,10 @@ function EditForm({
   const update = useUpdateWallImage(gymId)
   const current = useWallImageData(wall.id ?? 0)
   const photo = useRef<File | null>(null)
+  const formRef = useRef<HTMLFormElement>(null)
+  // True only for the one submit right after the user accepted the new-photo warning.
+  const confirmed = useRef(false)
+  const [warnCount, setWarnCount] = useState<number | null>(null)
   const initial: UploadFormState = {
     ok: false,
     fieldErrors: {},
@@ -55,6 +62,8 @@ function EditForm({
     const name = (typeof rawName === 'string' ? rawName : '').trim()
     const values = { name }
     const file = photo.current
+    const warned = confirmed.current
+    confirmed.current = false
 
     const fieldErrors: UploadFormState['fieldErrors'] = {}
     const nameError = validateWallName(name)
@@ -66,6 +75,18 @@ function EditForm({
     }
 
     try {
+      // A new photo leaves boulders out of place and the hold map stale: ask before going on.
+      if (file && !warned) {
+        const [boulders, map] = await Promise.all([
+          bouldersApi.listBouldersByWall({ wallImageId: wall.id, page: 0, size: 1 }),
+          wallHoldsApi.getWallHoldMap({ wallImageId: wall.id }),
+        ])
+        const count = boulders.totalElements ?? 0
+        if (count > 0 || map.status !== WallHoldMapStatusEnum.None) {
+          setWarnCount(count)
+          return { ok: false, fieldErrors: {}, values }
+        }
+      }
       await update.mutateAsync({
         wallImageId: wall.id,
         wallName: name,
@@ -81,7 +102,7 @@ function EditForm({
   const [state, action, pending] = useActionState(submit, initial)
 
   return (
-    <form action={action} noValidate className="grid gap-4 px-5 pt-4 pb-8">
+    <form ref={formRef} action={action} noValidate className="grid gap-4 px-5 pt-4 pb-8">
       {state.formError ? (
         <p role="alert" className="border-2 border-error bg-surface p-3 font-semibold">
           {t(state.formError)}
@@ -104,6 +125,22 @@ function EditForm({
       <Button type="submit" variant="primary" loading={pending} className="mt-2">
         {t('edit.submit')}
       </Button>
+      <ConfirmDialog
+        open={warnCount !== null}
+        title={t('edit.photoWarning.title')}
+        message={t(warnCount ? 'edit.photoWarning.withBoulders' : 'edit.photoWarning.mapOnly', {
+          count: warnCount ?? 0,
+        })}
+        cancelLabel={t('edit.photoWarning.cancel')}
+        confirmLabel={t('edit.photoWarning.continue')}
+        destructive={false}
+        onCancel={() => setWarnCount(null)}
+        onConfirm={() => {
+          confirmed.current = true
+          setWarnCount(null)
+          formRef.current?.requestSubmit()
+        }}
+      />
     </form>
   )
 }
