@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { BoulderResponseDto } from '@api'
 import { useBoulder } from '@/api/queries/useBoulder'
+import { useWallHoldMap } from '@/api/queries/useWallHoldMap'
 import { useWallImageData } from '@/api/queries/useWallImageBlob'
 import { BackIcon } from '@/shared/icons'
 import { cn } from '@/shared/lib/cn'
@@ -45,6 +46,7 @@ export function BoulderViewer({
 
   const boulder = useBoulder(shownId ?? 0, shownId !== undefined)
   const wall = useWallImageData(wallImageId)
+  const holdMap = useWallHoldMap(wallImageId)
 
   // A boulder that can't be loaded just leaves the page showing the list.
   const open = boulderId !== undefined && !boulder.isError
@@ -63,6 +65,7 @@ export function BoulderViewer({
               width={wall.data.width}
               height={wall.data.height}
               holds={boulder.data?.holds ?? []}
+              map={holdMap.data}
               label={t('viewer.photoLabel', { name: boulder.data?.name ?? '' })}
             />
           ) : null}

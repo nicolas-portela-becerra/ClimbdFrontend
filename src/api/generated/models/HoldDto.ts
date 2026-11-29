@@ -43,6 +43,10 @@ export interface HoldDto {
      * 
      */
     color?: number;
+    /**
+     * Mapped hold of the wall this hold follows. Must belong to the boulder's wall
+     */
+    wallHoldId?: number;
 }
 
 /**
@@ -68,6 +72,7 @@ export function HoldDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean): H
         'coordY': json['coordY'] == null ? undefined : json['coordY'],
         'radiusRatio': json['radiusRatio'] == null ? undefined : json['radiusRatio'],
         'color': json['color'] == null ? undefined : json['color'],
+        'wallHoldId': json['wallHoldId'] == null ? undefined : json['wallHoldId'],
     };
 }
 
@@ -88,6 +93,7 @@ export function HoldDtoToJSONTyped(value?: HoldDto | null, ignoreDiscriminator: 
         'coordY': value['coordY'],
         'radiusRatio': value['radiusRatio'],
         'color': value['color'],
+        'wallHoldId': value['wallHoldId'],
     };
 }
 
