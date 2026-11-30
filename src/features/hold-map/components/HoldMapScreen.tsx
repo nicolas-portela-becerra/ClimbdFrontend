@@ -1,7 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { useBlocker, useNavigate } from 'react-router-dom'
+import { useBlocker, useLocation, useNavigate } from 'react-router-dom'
 import { WallHoldMapStatusEnum, type WallHoldDto, type WallHoldMap } from '@api'
 import { wallHoldsApi } from '@/api/client'
 import { saveWallHoldMap, useSaveWallHoldMap, useWallHoldMap } from '@/api/queries/useWallHoldMap'
@@ -69,7 +69,13 @@ export function HoldMapScreen({ gymId, wallId, userId }: Props) {
   const [session, setSession] = useState(0)
   const [paused, setPaused] = useState<Pause | null>(null)
 
-  const back = () => void navigate(`/gyms/${gymId}/walls/${wallId}`)
+  const location = useLocation()
+  // Pushing the wall again would leave the editor behind it, so the wall's back arrow would return here.
+  // 'default' is the first entry of the session (direct link): nothing to go back to, so replace.
+  const back = () => {
+    if (location.key !== 'default') void navigate(-1)
+    else void navigate(`/gyms/${gymId}/walls/${wallId}`, { replace: true })
+  }
   const header = <ModalHeader title={t('title')} closeLabel={t('close')} onClose={back} />
 
   if (paused) {
