@@ -8,6 +8,7 @@ import { BoulderList } from '@/features/boulders/components/BoulderList'
 import { BoulderMenu } from '@/features/boulder-editor/components/BoulderMenu'
 import { CreateBoulderModal } from '@/features/boulder-editor/components/CreateBoulderModal'
 import { BoulderViewer } from '@/features/boulders/components/BoulderViewer'
+import { AscentControls } from '@/features/logbook/components/AscentControls'
 import { WallHeader } from '@/features/walls/components/WallHeader'
 import { PlusIcon } from '@/shared/icons'
 import { DropdownMenu, type MenuItem } from '@/shared/ui/DropdownMenu'
@@ -73,6 +74,12 @@ export default function WallBoulders() {
         onClose={closeBoulder}
         getHref={getHref}
         linkState={location.state}
+        controls={
+          user?.id !== undefined && boulderId !== undefined ? (
+            // A new key per boulder: the counter starts from that boulder's saved attempts.
+            <AscentControls key={boulderId} userId={user.id} boulderId={boulderId} />
+          ) : null
+        }
       />
       {user?.id !== undefined ? (
         <>

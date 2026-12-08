@@ -448,7 +448,7 @@ example().catch(console.error);
 | **200** | Boulder updated |  -  |
 | **403** | Forbidden - not the creator |  -  |
 | **404** | Boulder not found |  -  |
-| **409** | Competition boulders must be managed through the competition endpoints |  -  |
+| **409** | Competition boulders must be managed through the competition endpoints, or a regular user changed the holds of their boulder after someone else topped it |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

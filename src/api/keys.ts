@@ -21,6 +21,11 @@ export const qk = {
     me: (competitionId: number) => [...qk.competitions.all, 'me', competitionId] as const,
     ranking: (competitionId: number) => [...qk.competitions.all, 'ranking', competitionId] as const,
   },
+  ascents: {
+    all: ['ascents'] as const,
+    mine: () => [...qk.ascents.all, 'mine'] as const,
+    flashes: () => [...qk.ascents.all, 'flashes'] as const,
+  },
   walls: {
     all: ['walls'] as const,
     list: (gymId: number) => [...qk.walls.all, 'list', gymId] as const,

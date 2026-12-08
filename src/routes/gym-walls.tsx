@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLocation, useParams } from 'react-router-dom'
 import { canManageGym, canSet, isAdmin } from '@/features/auth/gymRoles'
@@ -8,6 +8,7 @@ import { CompetitionRows } from '@/features/competitions/components/CompetitionR
 import { NewCompetitionModal } from '@/features/competitions/components/NewCompetitionModal'
 import { ChangeGymButton } from '@/features/gyms/components/ChangeGymButton'
 import { GymWallsHeader } from '@/features/gyms/components/GymWallsHeader'
+import { setLastGym } from '@/features/gyms/lastGym'
 import { UploadWallModal } from '@/features/walls/components/UploadWallModal'
 import { WallList } from '@/features/walls/components/WallList'
 import { PlusIcon } from '@/shared/icons'
@@ -21,6 +22,8 @@ export default function GymWalls() {
   const [creating, setCreating] = useState<'wall' | 'competition' | null>(null)
   const name = (location.state as { gymName?: string } | null)?.gymName
   const id = Number(gymId)
+
+  useEffect(() => setLastGym(id), [id])
 
   // Staff (owner/setter/admin) manage walls and competitions; owner/admin also edit the gym and staff.
   const canSetHere = canSet(user, gymRoles, id)
