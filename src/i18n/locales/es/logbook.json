@@ -1,0 +1,73 @@
+{
+  "title": "Diario",
+  "back": "Volver a los muros",
+  "empty": {
+    "title": "Aún no hay tops",
+    "message": "Abre un bloque y apunta tu top para empezar tu diario."
+  },
+  "stats": {
+    "title": "Grados",
+    "label": "Ascensiones por grado",
+    "bar_one": "{{grade}}: {{count}} ascensión",
+    "bar_other": "{{grade}}: {{count}} ascensiones"
+  },
+  "latest": {
+    "title": "Últimas ascensiones",
+    "more": "Ver más"
+  },
+  "flashes": {
+    "title": "Últimos flashes",
+    "empty": "Aún no hay flashes. Un flash es un primer top al primer intento.",
+    "more": "Cargar más",
+    "loadMoreError": "No se pudieron cargar más flashes. Inténtalo de nuevo."
+  },
+  "row": {
+    "attempts_one": "{{count}} intento",
+    "attempts_other": "{{count}} intentos",
+    "deleted": "Bloque eliminado"
+  },
+  "menu": {
+    "label": "Opciones de {{name}}",
+    "edit": "Editar",
+    "delete": "Eliminar"
+  },
+  "form": {
+    "logTitle": "Apuntar top",
+    "editTitle": "Editar ascensión",
+    "close": "Cerrar",
+    "attempts": "Intentos (opcional)",
+    "attemptsHint": "Tu primer top en 1 intento cuenta como flash. Déjalo vacío si no los contaste.",
+    "climbedOn": "Cuándo",
+    "log": "Apuntar top",
+    "save": "Guardar",
+    "logged": "Top apuntado"
+  },
+  "delete": {
+    "title": "¿Eliminar ascensión?",
+    "message": "Tu ascensión de {{name}} se quitará de tu diario.",
+    "cancel": "Cancelar",
+    "confirm": "Eliminar",
+    "failed": "No se pudo eliminar la ascensión. Inténtalo de nuevo."
+  },
+  "errors": {
+    "dateRequired": "Indica la fecha",
+    "future": "La fecha no puede ser futura",
+    "attempts": "Escribe un número entero de 1 a 999, o déjalo vacío",
+    "network": "No se puede conectar con el servidor. Revisa tu conexión",
+    "invalid": "Revisa la fecha: no puede ser anterior a la creación del bloque",
+    "notFound": "Este bloque o ascensión ya no existe",
+    "boulderDeleted": "El bloque se eliminó: esta ascensión solo se puede quitar",
+    "unknown": "Algo salió mal. Inténtalo de nuevo"
+  },
+  "counter": {
+    "label": "Intentos",
+    "less": "Quitar un intento",
+    "more": "Añadir un intento",
+    "top": "Top"
+  },
+  "confirm": {
+    "title": "¿Guardar el top?",
+    "yes": "Sí",
+    "no": "No"
+  }
+}

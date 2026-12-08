@@ -1,3 +1,4 @@
+apis/AscentsApi.ts
 apis/AuthApi.ts
 apis/BouldersApi.ts
 apis/CompetitionsApi.ts
@@ -8,6 +9,7 @@ apis/WallImagesApi.ts
 apis/index.ts
 docs/ActivateUsers200Response.md
 docs/AddGymStaffRequest.md
+docs/AscentsApi.md
 docs/AuthApi.md
 docs/AuthResponse.md
 docs/BoulderDetailDto.md
@@ -37,6 +39,7 @@ docs/CreateHoldRequest.md
 docs/CurrentUserResponse.md
 docs/DeactivatedUsersResponse.md
 docs/ErrorResponse.md
+docs/FontGrade.md
 docs/Gender.md
 docs/GymDto.md
 docs/GymPageResponse.md
@@ -44,6 +47,9 @@ docs/GymRole.md
 docs/GymStaffDto.md
 docs/GymsApi.md
 docs/HoldDto.md
+docs/LogAscentRequest.md
+docs/LogbookEntryDto.md
+docs/LogbookEntryPageResponse.md
 docs/LoginRequest.md
 docs/OAuthRequest.md
 docs/PageResponse.md
@@ -51,6 +57,7 @@ docs/RefreshRequest.md
 docs/RegisterRequest.md
 docs/SaveWallHoldMapRequest.md
 docs/SubmitCompetitionResultsRequest.md
+docs/UpdateAscentRequest.md
 docs/UpdateBoulderRequest.md
 docs/UpdateGymRequest.md
 docs/UserDto.md
@@ -94,12 +101,16 @@ models/CreateHoldRequest.ts
 models/CurrentUserResponse.ts
 models/DeactivatedUsersResponse.ts
 models/ErrorResponse.ts
+models/FontGrade.ts
 models/Gender.ts
 models/GymDto.ts
 models/GymPageResponse.ts
 models/GymRole.ts
 models/GymStaffDto.ts
 models/HoldDto.ts
+models/LogAscentRequest.ts
+models/LogbookEntryDto.ts
+models/LogbookEntryPageResponse.ts
 models/LoginRequest.ts
 models/OAuthRequest.ts
 models/PageResponse.ts
@@ -107,6 +118,7 @@ models/RefreshRequest.ts
 models/RegisterRequest.ts
 models/SaveWallHoldMapRequest.ts
 models/SubmitCompetitionResultsRequest.ts
+models/UpdateAscentRequest.ts
 models/UpdateBoulderRequest.ts
 models/UpdateGymRequest.ts
 models/UserDto.ts

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { BoulderResponseDto } from '@api'
 import { useBoulder } from '@/api/queries/useBoulder'
@@ -20,6 +20,8 @@ type BoulderViewerProps = {
   onClose: () => void
   getHref: (boulder: BoulderResponseDto) => string
   linkState?: unknown
+  // Shown along the bottom while a boulder is open (e.g. the attempt counter and Top).
+  controls?: ReactNode
 }
 
 const LEGEND = [
@@ -37,6 +39,7 @@ export function BoulderViewer({
   onClose,
   getHref,
   linkState,
+  controls,
 }: BoulderViewerProps) {
   const { t } = useTranslation('boulders')
   const [shownId, setShownId] = useState(boulderId)
@@ -82,7 +85,7 @@ export function BoulderViewer({
 
       <ul
         aria-label={t('legend.label')}
-        className="absolute bottom-[calc(2.75rem+env(safe-area-inset-bottom)+0.5rem)] left-3.5 flex gap-4 bg-ground px-3 py-2 font-cond text-xs font-semibold tracking-wide uppercase"
+        className="absolute top-3.5 left-1/2 flex -translate-x-1/2 gap-3 bg-ground px-3 py-2 font-cond text-xs font-semibold tracking-wide uppercase"
       >
         {LEGEND.map(({ key, ring }) => (
           <li key={key} className="flex items-center gap-1.5">
@@ -91,6 +94,12 @@ export function BoulderViewer({
           </li>
         ))}
       </ul>
+
+      {controls ? (
+        <div className="absolute inset-x-3.5 bottom-[calc(2.75rem+env(safe-area-inset-bottom)+0.5rem)]">
+          {controls}
+        </div>
+      ) : null}
 
       <Sheet
         open={listOpen}

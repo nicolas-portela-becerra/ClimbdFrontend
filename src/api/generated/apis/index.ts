@@ -1,5 +1,6 @@
 /* tslint:disable */
  
+export * from './AscentsApi';
 export * from './AuthApi';
 export * from './BouldersApi';
 export * from './CompetitionsApi';

@@ -1,0 +1,73 @@
+{
+  "title": "Logbook",
+  "back": "Back to walls",
+  "empty": {
+    "title": "No tops yet",
+    "message": "Open a boulder and log your top to start your logbook."
+  },
+  "stats": {
+    "title": "Grades",
+    "label": "Ascents per grade",
+    "bar_one": "{{grade}}: {{count}} ascent",
+    "bar_other": "{{grade}}: {{count}} ascents"
+  },
+  "latest": {
+    "title": "Latest ascents",
+    "more": "Show more"
+  },
+  "flashes": {
+    "title": "Latest flashes",
+    "empty": "No flashes yet. A flash is a first top in one attempt.",
+    "more": "Load more",
+    "loadMoreError": "Couldn't load more flashes. Try again."
+  },
+  "row": {
+    "attempts_one": "{{count}} attempt",
+    "attempts_other": "{{count}} attempts",
+    "deleted": "Boulder deleted"
+  },
+  "menu": {
+    "label": "Options for {{name}}",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "form": {
+    "logTitle": "Log top",
+    "editTitle": "Edit ascent",
+    "close": "Close",
+    "attempts": "Attempts (optional)",
+    "attemptsHint": "Your first top in 1 attempt counts as a flash. Leave it empty if you didn't count.",
+    "climbedOn": "When",
+    "log": "Log top",
+    "save": "Save",
+    "logged": "Top logged"
+  },
+  "delete": {
+    "title": "Delete ascent?",
+    "message": "Your ascent of {{name}} will be removed from your logbook.",
+    "cancel": "Cancel",
+    "confirm": "Delete",
+    "failed": "Couldn't delete the ascent. Try again."
+  },
+  "errors": {
+    "dateRequired": "Enter the date",
+    "future": "The date can't be in the future",
+    "attempts": "Enter a whole number from 1 to 999, or leave it empty",
+    "network": "Can't reach the server. Check your connection",
+    "invalid": "Check the date: it can't be before the boulder was set",
+    "notFound": "This boulder or ascent doesn't exist any more",
+    "boulderDeleted": "The boulder was deleted: this ascent can only be removed",
+    "unknown": "Something went wrong. Try again"
+  },
+  "counter": {
+    "label": "Attempts",
+    "less": "Remove an attempt",
+    "more": "Add an attempt",
+    "top": "Top"
+  },
+  "confirm": {
+    "title": "Save the top?",
+    "yes": "Yes",
+    "no": "No"
+  }
+}

@@ -32,7 +32,7 @@ export interface CreateBoulderRequest {
      */
     name: string;
     /**
-     * Fontainebleau grade (e.g. 6A+, 7B)
+     * Fontainebleau grade, one of the FontGrade values (e.g. 6A+, 7B). Case and spaces are normalised ('6a+ ' is stored as '6A+'); anything else is a 400
      */
     grade: string;
     /**

@@ -1,4 +1,5 @@
 import {
+  AscentsApi,
   AuthApi,
   BouldersApi,
   CompetitionsApi,
@@ -66,6 +67,7 @@ export const wallImagesApi = new WallImagesApi(config)
 export const wallHoldsApi = new WallHoldsApi(config)
 export const bouldersApi = new BouldersApi(config)
 export const competitionsApi = new CompetitionsApi(config)
+export const ascentsApi = new AscentsApi(config)
 
 // No middleware: used by the session code itself (login, refresh…) to avoid refresh loops.
 export const publicAuthApi = new AuthApi(new Configuration({ basePath: '' }))

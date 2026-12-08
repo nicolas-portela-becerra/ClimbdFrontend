@@ -3,6 +3,9 @@ import { createPortal } from 'react-dom'
 import { usePrefersReducedMotion } from '@/shared/hooks/usePrefersReducedMotion'
 import { cn } from '@/shared/lib/cn'
 
+// Open overlays; the page stays inert until the last one closes (they can nest).
+let openOverlays = 0
+
 // Must outlast the longest exit animation of the content.
 const EXIT_MS = 300
 
@@ -31,8 +34,12 @@ export function Overlay({ open, label, className, children }: OverlayProps) {
   useEffect(() => {
     if (!mounted) return
     const root = document.getElementById('root')
+    openOverlays += 1
     root?.setAttribute('inert', '')
-    return () => root?.removeAttribute('inert')
+    return () => {
+      openOverlays -= 1
+      if (openOverlays === 0) root?.removeAttribute('inert')
+    }
   }, [mounted])
 
   if (!mounted) return null
