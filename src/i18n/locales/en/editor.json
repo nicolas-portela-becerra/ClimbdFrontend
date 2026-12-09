@@ -40,7 +40,8 @@
     "invalid": "Some of the data is not valid",
     "forbidden": "You don't have permission to create boulders here",
     "unknown": "Something went wrong. Try again",
-    "pointsRequired": "Enter the points (whole number)"
+    "pointsRequired": "Enter the points (whole number)",
+    "conflict": "Can't save: other climbers have topped this boulder, so its holds can't change (create a new boulder instead), or its competition has started"
   },
   "photoLabel": "Wall photo to mark the holds on",
   "menu": {

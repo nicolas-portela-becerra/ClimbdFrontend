@@ -1,7 +1,6 @@
 import { useActionState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { ResponseError } from '@api'
-import { GRADES } from '@/shared/lib/grades'
+import { FontGrade, ResponseError } from '@api'
 import { Button } from '@/shared/ui/Button'
 import { SelectField } from '@/shared/ui/SelectField'
 import { TextAreaField } from '@/shared/ui/TextAreaField'
@@ -37,6 +36,10 @@ export function DetailsForm({
   withPoints = false,
 }: DetailsFormProps) {
   const { t } = useTranslation('editor')
+  // The backend only accepts Font grades, but keeps an older boulder's grade while it doesn't change.
+  const grades: string[] = Object.values(FontGrade)
+  if (initialValues.grade && !grades.includes(initialValues.grade))
+    grades.unshift(initialValues.grade)
 
   const submit = async (_previous: DetailsFormState, data: FormData): Promise<DetailsFormState> => {
     const name = text(data, 'name').trim()
@@ -89,7 +92,7 @@ export function DetailsForm({
         error={state.fieldErrors.grade ? t(state.fieldErrors.grade) : undefined}
       >
         <option value="">{t('details.gradePlaceholder')}</option>
-        {GRADES.map((grade) => (
+        {grades.map((grade) => (
           <option key={grade} value={grade}>
             {grade}
           </option>

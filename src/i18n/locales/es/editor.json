@@ -40,7 +40,8 @@
     "invalid": "Algunos datos no son válidos",
     "forbidden": "No tienes permiso para crear bloques aquí",
     "unknown": "Algo ha salido mal. Inténtalo de nuevo",
-    "pointsRequired": "Escribe los puntos (número entero)"
+    "pointsRequired": "Escribe los puntos (número entero)",
+    "conflict": "No se puede guardar: otros escaladores ya han hecho top en este bloque, así que sus presas no pueden cambiar (crea un bloque nuevo), o su competición ya ha empezado"
   },
   "photoLabel": "Foto del muro para marcar las presas",
   "menu": {

@@ -11,7 +11,7 @@ export function AppLayout() {
   const { user } = useAuth()
   const items: TabItem[] = [
     { label: t('nav.walls'), icon: <WallsIcon className="size-6" />, to: '/gyms' },
-    { label: t('nav.logbook'), icon: <LogbookIcon className="size-6" /> },
+    { label: t('nav.logbook'), icon: <LogbookIcon className="size-6" />, to: '/logbook' },
     { label: t('nav.me'), icon: <MeIcon className="size-6" />, to: '/me' },
   ]
   if (user?.role === UserDtoRoleEnum.Admin) {

@@ -3,6 +3,7 @@ import enBoulders from './locales/en/boulders.json'
 import enCommon from './locales/en/common.json'
 import enCompetitions from './locales/en/competitions.json'
 import enEditor from './locales/en/editor.json'
+import enLogbook from './locales/en/logbook.json'
 import enHoldMap from './locales/en/holdMap.json'
 import enGyms from './locales/en/gyms.json'
 import enUsers from './locales/en/users.json'
@@ -12,6 +13,7 @@ import esBoulders from './locales/es/boulders.json'
 import esCommon from './locales/es/common.json'
 import esCompetitions from './locales/es/competitions.json'
 import esEditor from './locales/es/editor.json'
+import esLogbook from './locales/es/logbook.json'
 import esHoldMap from './locales/es/holdMap.json'
 import esGyms from './locales/es/gyms.json'
 import esUsers from './locales/es/users.json'
@@ -33,6 +35,7 @@ export const resources = {
     editor: esEditor,
     competitions: esCompetitions,
     holdMap: esHoldMap,
+    logbook: esLogbook,
   },
   en: {
     common: enCommon,
@@ -44,5 +47,6 @@ export const resources = {
     editor: enEditor,
     competitions: enCompetitions,
     holdMap: enHoldMap,
+    logbook: enLogbook,
   },
 } as const

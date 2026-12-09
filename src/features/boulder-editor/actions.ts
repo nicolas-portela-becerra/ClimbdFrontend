@@ -35,6 +35,8 @@ export function saveErrorKey(error: unknown): EditorKey {
       return 'errors.invalid'
     case 'forbidden':
       return 'errors.forbidden'
+    case 'conflict':
+      return 'errors.conflict'
     default:
       return 'errors.unknown'
   }

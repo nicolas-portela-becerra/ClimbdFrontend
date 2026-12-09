@@ -28,11 +28,11 @@ import {
  */
 export interface UpdateBoulderRequest {
     /**
-     * 
+     * Omitted or null keeps the current name
      */
     name?: string;
     /**
-     * 
+     * A FontGrade value. Omitted or null keeps the current grade. Only validated when it changes, so boulders with an older free-text grade stay editable
      */
     grade?: string;
     /**

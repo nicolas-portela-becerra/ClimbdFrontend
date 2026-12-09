@@ -6,7 +6,8 @@ import { Overlay } from './Overlay'
 type ConfirmDialogProps = {
   open: boolean
   title: string
-  message: string
+  // Omit for a title-only question.
+  message?: string
   // Omit for a single-button dialog (only the confirm action).
   cancelLabel?: string
   confirmLabel: string
@@ -55,7 +56,7 @@ export function ConfirmDialog({
       />
       <div className="relative w-full max-w-sm animate-stage-in border-2 border-ink bg-ground p-5 motion-reduce:animate-none">
         <h2 className="font-display text-3xl leading-none font-extrabold uppercase">{title}</h2>
-        <p className="mt-3 text-muted">{message}</p>
+        {message ? <p className="mt-3 text-muted">{message}</p> : null}
         <div className={cn('mt-5 grid gap-3', cancelLabel ? 'grid-cols-2' : 'grid-cols-1')}>
           {cancelLabel ? (
             <Button onClick={onCancel} disabled={loading} autoFocus>

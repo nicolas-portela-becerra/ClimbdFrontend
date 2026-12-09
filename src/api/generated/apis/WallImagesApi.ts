@@ -14,11 +14,6 @@
 
 import * as runtime from '../runtime';
 import {
-    type ErrorResponse,
-    ErrorResponseFromJSON,
-    ErrorResponseToJSON,
-} from '../models/ErrorResponse';
-import {
     type WallImageDetail,
     WallImageDetailFromJSON,
     WallImageDetailToJSON,
