@@ -66,7 +66,7 @@ export function PhotoPicker({ onChange, error: errorProp, current }: PhotoPicker
           'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink',
         )}
       >
-        {/* With accept="image/jpeg", iOS converts HEIC photos to JPEG when picking. */}
+        {/* With accept limited to JPEG/PNG, iOS converts HEIC photos to JPEG when picking. */}
         <input
           type="file"
           accept={WALL_PHOTO_TYPES.join(',')}
