@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import { WallHoldMapStatusEnum, type HoldDto, type WallHoldMap } from '@api'
+import { useWallImageData, useWallImageOriginal } from '@/api/queries/useWallImageBlob'
 import { normalizeRole } from '@/shared/lib/holds'
 import { BlobImage } from '@/shared/ui/BlobImage'
 import { toPath } from '@/shared/lib/polygon'
@@ -7,10 +8,7 @@ import { HoldOutline } from '@/shared/ui/HoldOutline'
 import { HoldRing } from '@/shared/ui/HoldRing'
 
 type BoulderHoldsProps = {
-  blob: Blob
-  // Pixel size of the photo: holds are ratios of it, and the SVG keeps the whole photo visible.
-  width: number
-  height: number
+  wallImageId: number
   holds: HoldDto[]
   label: string
   // The wall's hold map: holds linked to a mapped hold are drawn as its outline, but only while the map is
@@ -21,8 +19,17 @@ type BoulderHoldsProps = {
 const STAGGER_MS = 45
 const HOLE_FACTOR = 1.15
 
-export function BoulderHolds({ blob, width, height, holds, label, map }: BoulderHoldsProps) {
+// The wall photo with the boulder's holds. Shows the display copy, then the full-resolution photo on top
+// once it has downloaded (if the wall has one). Mounted only while a viewer is open, so closing the viewer
+// stops that download.
+export function BoulderHolds({ wallImageId, holds, label, map }: BoulderHoldsProps) {
   const maskId = useId()
+  const wall = useWallImageData(wallImageId)
+  // Only after the display copy, so the first view isn't slowed down.
+  const full = useWallImageOriginal(wallImageId, { enabled: wall.isSuccess })
+  if (!wall.data) return null
+  // Pixel size of the display copy: holds are ratios of it, and the SVG keeps the whole photo visible.
+  const { blob, width, height } = wall.data
   const placed = holds.filter(
     (hold) =>
       hold.coordX !== undefined && hold.coordY !== undefined && hold.radiusRatio !== undefined,
@@ -58,7 +65,7 @@ export function BoulderHolds({ blob, width, height, holds, label, map }: Boulder
       aria-label={label}
       className="size-full"
     >
-      <BlobImage blob={blob} width={width} height={height} />
+      <BlobImage blob={blob} fullBlob={full.data ?? undefined} width={width} height={height} />
       {placed.length > 0 ? (
         <>
           <mask id={maskId} maskUnits="userSpaceOnUse" x={0} y={0} width={width} height={height}>

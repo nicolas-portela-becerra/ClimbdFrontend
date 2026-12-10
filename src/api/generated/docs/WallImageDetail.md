@@ -16,7 +16,9 @@ Name | Type
 `uploadedBy` | number
 `uploadedDate` | Date
 `thumbnailUrl` | string
+`hasOriginal` | boolean
 `imageUrl` | string
+`originalUrl` | string
 
 ## Example
 
@@ -35,7 +37,9 @@ const example = {
   "uploadedBy": null,
   "uploadedDate": null,
   "thumbnailUrl": null,
+  "hasOriginal": null,
   "imageUrl": null,
+  "originalUrl": null,
 } satisfies WallImageDetail
 
 console.log(example)

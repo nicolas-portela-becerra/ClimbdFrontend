@@ -98,15 +98,6 @@ export function LogoutIcon(props: IconProps) {
   )
 }
 
-export function RotateIcon(props: IconProps) {
-  return (
-    <Icon strokeWidth={2.2} {...props}>
-      <path d="M20 12a8 8 0 1 1-2.8-6.1" strokeLinecap="round" />
-      <path d="M20 4v5h-5" strokeLinecap="round" strokeLinejoin="round" />
-    </Icon>
-  )
-}
-
 export function MoreIcon(props: IconProps) {
   return (
     <Icon {...props}>

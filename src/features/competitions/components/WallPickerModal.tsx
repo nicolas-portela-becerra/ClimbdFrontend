@@ -79,7 +79,7 @@ function WallChoices({ gymId, onPick }: { gymId: number; onPick: (id: number) =>
 }
 
 function WallChoice({ wall, onPick }: { wall: WallImageSummary; onPick: (id: number) => void }) {
-  const thumbnail = useWallImageThumbnail(wall.id ?? 0)
+  const thumbnail = useWallImageThumbnail(wall.id ?? 0, wall.uploadedDate)
   return (
     <li>
       <button
