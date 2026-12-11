@@ -6,7 +6,8 @@ All URIs are relative to *http://localhost:8080*
 |------------- | ------------- | -------------|
 | [**deleteWallImage**](WallImagesApi.md#deletewallimage) | **DELETE** /api/wall-images/{wallImageId} | Delete a wall image |
 | [**getWallImageById**](WallImagesApi.md#getwallimagebyid) | **GET** /api/wall-images/{wallImageId} | Get wall image metadata |
-| [**getWallImageData**](WallImagesApi.md#getwallimagedata) | **GET** /api/wall-images/{wallImageId}/data | Download full wall image |
+| [**getWallImageData**](WallImagesApi.md#getwallimagedata) | **GET** /api/wall-images/{wallImageId}/data | Download the wall image display copy (compressed, max 1920 px long side) |
+| [**getWallImageOriginal**](WallImagesApi.md#getwallimageoriginal) | **GET** /api/wall-images/{wallImageId}/original | Download the wall image at full resolution |
 | [**getWallImageThumbnail**](WallImagesApi.md#getwallimagethumbnail) | **GET** /api/wall-images/{wallImageId}/thumbnail | Download wall image thumbnail |
 | [**listWallImages**](WallImagesApi.md#listwallimages) | **GET** /api/gyms/{gymId}/wall-images | List wall images for a gym |
 | [**updateWallImage**](WallImagesApi.md#updatewallimage) | **PUT** /api/wall-images/{wallImageId} | Update a wall image (name and, optionally, the photo) |
@@ -160,9 +161,9 @@ example().catch(console.error);
 
 ## getWallImageData
 
-> Blob getWallImageData(wallImageId)
+> Blob getWallImageData(wallImageId, v, ifNoneMatch)
 
-Download full wall image
+Download the wall image display copy (compressed, max 1920 px long side)
 
 ### Example
 
@@ -184,6 +185,10 @@ async function example() {
   const body = {
     // number
     wallImageId: 56,
+    // number | Image version (the wall\'s uploadedDate as epoch seconds). When it matches the current version the response is cached as immutable; otherwise it is revalidated with the ETag (optional)
+    v: 789,
+    // string | ETag from a previous response. Returns 304 without the body when it still matches (optional)
+    ifNoneMatch: ifNoneMatch_example,
   } satisfies GetWallImageDataRequest;
 
   try {
@@ -204,6 +209,8 @@ example().catch(console.error);
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **wallImageId** | `number` |  | [Defaults to `undefined`] |
+| **v** | `number` | Image version (the wall\&#39;s uploadedDate as epoch seconds). When it matches the current version the response is cached as immutable; otherwise it is revalidated with the ETag | [Optional] [Defaults to `undefined`] |
+| **ifNoneMatch** | `string` | ETag from a previous response. Returns 304 without the body when it still matches | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
@@ -216,21 +223,101 @@ example().catch(console.error);
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: `image/jpeg`, `image/png`, `image/webp`
+- **Accept**: `image/jpeg`
 
 
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Wall image binary data |  -  |
+| **304** | Not modified (If-None-Match matched the current ETag) |  -  |
 | **404** | Wall image not found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## getWallImageOriginal
+
+> Blob getWallImageOriginal(wallImageId, v, ifNoneMatch)
+
+Download the wall image at full resolution
+
+Only walls uploaded with fullResolution have an original (see hasOriginal)
+
+### Example
+
+```ts
+import {
+  Configuration,
+  WallImagesApi,
+} from '';
+import type { GetWallImageOriginalRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new WallImagesApi(config);
+
+  const body = {
+    // number
+    wallImageId: 56,
+    // number | Image version (the wall\'s uploadedDate as epoch seconds). When it matches the current version the response is cached as immutable; otherwise it is revalidated with the ETag (optional)
+    v: 789,
+    // string | ETag from a previous response. Returns 304 without the body when it still matches (optional)
+    ifNoneMatch: ifNoneMatch_example,
+  } satisfies GetWallImageOriginalRequest;
+
+  try {
+    const data = await api.getWallImageOriginal(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **wallImageId** | `number` |  | [Defaults to `undefined`] |
+| **v** | `number` | Image version (the wall\&#39;s uploadedDate as epoch seconds). When it matches the current version the response is cached as immutable; otherwise it is revalidated with the ETag | [Optional] [Defaults to `undefined`] |
+| **ifNoneMatch** | `string` | ETag from a previous response. Returns 304 without the body when it still matches | [Optional] [Defaults to `undefined`] |
+
+### Return type
+
+**Blob**
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `image/jpeg`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | Full-resolution wall image (re-encoded JPEG, no EXIF) |  -  |
+| **304** | Not modified (If-None-Match matched the current ETag) |  -  |
+| **404** | Wall image not found, or it has no full-resolution original |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
 ## getWallImageThumbnail
 
-> Blob getWallImageThumbnail(wallImageId)
+> Blob getWallImageThumbnail(wallImageId, v, ifNoneMatch)
 
 Download wall image thumbnail
 
@@ -254,6 +341,10 @@ async function example() {
   const body = {
     // number
     wallImageId: 56,
+    // number | Image version (the wall\'s uploadedDate as epoch seconds). When it matches the current version the response is cached as immutable; otherwise it is revalidated with the ETag (optional)
+    v: 789,
+    // string | ETag from a previous response. Returns 304 without the body when it still matches (optional)
+    ifNoneMatch: ifNoneMatch_example,
   } satisfies GetWallImageThumbnailRequest;
 
   try {
@@ -274,6 +365,8 @@ example().catch(console.error);
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **wallImageId** | `number` |  | [Defaults to `undefined`] |
+| **v** | `number` | Image version (the wall\&#39;s uploadedDate as epoch seconds). When it matches the current version the response is cached as immutable; otherwise it is revalidated with the ETag | [Optional] [Defaults to `undefined`] |
+| **ifNoneMatch** | `string` | ETag from a previous response. Returns 304 without the body when it still matches | [Optional] [Defaults to `undefined`] |
 
 ### Return type
 
@@ -293,6 +386,7 @@ example().catch(console.error);
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | Thumbnail binary data |  -  |
+| **304** | Not modified (If-None-Match matched the current ETag) |  -  |
 | **404** | Wall image not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
@@ -375,7 +469,7 @@ example().catch(console.error);
 
 ## updateWallImage
 
-> updateWallImage(wallImageId, gymId, wallName, image)
+> updateWallImage(wallImageId, gymId, wallName, image, fullResolution)
 
 Update a wall image (name and, optionally, the photo)
 
@@ -403,8 +497,10 @@ async function example() {
     gymId: 56,
     // string | Name of the physical wall
     wallName: wallName_example,
-    // Blob | New wall photo (JPEG, PNG, or WebP). Omit to keep the current one (optional)
+    // Blob | New wall photo (JPEG only, max 25 MB, max 50 MP). Omit to keep the current one (optional)
     image: BINARY_DATA_HERE,
+    // boolean | Store the photo at full resolution. Only applies when a new image is sent (optional)
+    fullResolution: true,
   } satisfies UpdateWallImageRequest;
 
   try {
@@ -427,7 +523,8 @@ example().catch(console.error);
 | **wallImageId** | `number` |  | [Defaults to `undefined`] |
 | **gymId** | `number` | Gym the wall belongs to | [Defaults to `undefined`] |
 | **wallName** | `string` | Name of the physical wall | [Defaults to `undefined`] |
-| **image** | `Blob` | New wall photo (JPEG, PNG, or WebP). Omit to keep the current one | [Optional] [Defaults to `undefined`] |
+| **image** | `Blob` | New wall photo (JPEG only, max 25 MB, max 50 MP). Omit to keep the current one | [Optional] [Defaults to `undefined`] |
+| **fullResolution** | `boolean` | Store the photo at full resolution. Only applies when a new image is sent | [Optional] [Defaults to `false`] |
 
 ### Return type
 
@@ -456,7 +553,7 @@ example().catch(console.error);
 
 ## uploadWallImage
 
-> uploadWallImage(gymId, image, wallName)
+> uploadWallImage(gymId, image, wallName, fullResolution)
 
 Upload a wall image (admin or gym staff)
 
@@ -480,10 +577,12 @@ async function example() {
   const body = {
     // number
     gymId: 56,
-    // Blob | Wall photo file (JPEG, PNG, or WebP)
+    // Blob | Wall photo file (JPEG only, max 25 MB, max 50 MP)
     image: BINARY_DATA_HERE,
     // string | Name of the physical wall (e.g. \\\"Cave\\\", \\\"Slab Left\\\")
     wallName: wallName_example,
+    // boolean | Store the photo at full resolution. Only applies when a new image is sent (optional)
+    fullResolution: true,
   } satisfies UploadWallImageRequest;
 
   try {
@@ -504,8 +603,9 @@ example().catch(console.error);
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **gymId** | `number` |  | [Defaults to `undefined`] |
-| **image** | `Blob` | Wall photo file (JPEG, PNG, or WebP) | [Defaults to `undefined`] |
+| **image** | `Blob` | Wall photo file (JPEG only, max 25 MB, max 50 MP) | [Defaults to `undefined`] |
 | **wallName** | `string` | Name of the physical wall (e.g. \\\&quot;Cave\\\&quot;, \\\&quot;Slab Left\\\&quot;) | [Defaults to `undefined`] |
+| **fullResolution** | `boolean` | Store the photo at full resolution. Only applies when a new image is sent | [Optional] [Defaults to `false`] |
 
 ### Return type
 

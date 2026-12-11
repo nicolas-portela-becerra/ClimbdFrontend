@@ -30,8 +30,16 @@ export const qk = {
     all: ['walls'] as const,
     list: (gymId: number) => [...qk.walls.all, 'list', gymId] as const,
     detail: (wallImageId: number) => [...qk.walls.all, 'detail', wallImageId] as const,
-    thumbnail: (wallImageId: number) => [...qk.walls.all, 'thumbnail', wallImageId] as const,
+    // version: the photo's uploadedDate (epoch s). Without it the key is a prefix of every version.
+    thumbnail: (wallImageId: number, version?: number) =>
+      [
+        ...qk.walls.all,
+        'thumbnail',
+        wallImageId,
+        ...(version === undefined ? [] : [version]),
+      ] as const,
     data: (wallImageId: number) => [...qk.walls.all, 'data', wallImageId] as const,
+    original: (wallImageId: number) => [...qk.walls.all, 'original', wallImageId] as const,
     holds: (wallImageId: number) => [...qk.walls.all, 'holds', wallImageId] as const,
   },
 }

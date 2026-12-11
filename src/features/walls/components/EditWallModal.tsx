@@ -47,6 +47,7 @@ function EditForm({
   const update = useUpdateWallImage(gymId)
   const current = useWallImageData(wall.id ?? 0)
   const photo = useRef<File | null>(null)
+  const fullResolution = useRef(false)
   const formRef = useRef<HTMLFormElement>(null)
   // True only for the one submit right after the user accepted the new-photo warning.
   const confirmed = useRef(false)
@@ -90,7 +91,7 @@ function EditForm({
       await update.mutateAsync({
         wallImageId: wall.id,
         wallName: name,
-        ...(file ? { image: file } : {}),
+        ...(file ? { image: file, fullResolution: fullResolution.current } : {}),
       })
       onSaved()
       return { ok: true, fieldErrors: {}, values }
@@ -110,8 +111,9 @@ function EditForm({
       ) : null}
       <PhotoPicker
         current={current.data?.blob}
-        onChange={(file) => {
+        onChange={(file, full) => {
           photo.current = file
+          fullResolution.current = full
         }}
         error={state.fieldErrors.photo ? t(state.fieldErrors.photo) : undefined}
       />

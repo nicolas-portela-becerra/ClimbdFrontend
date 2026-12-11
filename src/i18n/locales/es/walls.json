@@ -20,7 +20,8 @@
     "photo": "Foto",
     "choose": "Elegir foto",
     "change": "Cambiar foto",
-    "rotate": "Girar foto",
+    "hint": "Usa una foto JPEG o PNG en vertical",
+    "fullResolution": "Guardar a resolución completa",
     "previewLabel": "Vista previa de la foto elegida",
     "name": "Nombre del muro",
     "submit": "Subir"
@@ -28,9 +29,9 @@
   "errors": {
     "nameRequired": "Escribe el nombre del muro",
     "photoRequired": "Elige una foto",
-    "wrongType": "Usa una foto JPEG, PNG o WebP",
-    "tooLarge": "La foto es demasiado grande (máximo 5 MB)",
-    "invalidPhoto": "Foto no válida. Usa JPEG, PNG o WebP",
+    "wrongType": "Usa una foto JPEG o PNG",
+    "tooLarge": "La foto es demasiado grande (máximo 25 MB)",
+    "invalidPhoto": "Foto no válida. Usa un JPEG o PNG de hasta 50 megapíxeles",
     "forbidden": "Solo un administrador o el dueño del rocódromo puede subir muros",
     "network": "No se puede conectar con el servidor. Revisa tu conexión",
     "unknown": "Algo ha salido mal. Inténtalo de nuevo",

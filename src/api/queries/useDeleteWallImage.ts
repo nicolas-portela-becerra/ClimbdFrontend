@@ -11,6 +11,7 @@ export function useDeleteWallImage(gymId: number) {
       queryClient.removeQueries({ queryKey: qk.walls.detail(wallImageId) })
       queryClient.removeQueries({ queryKey: qk.walls.thumbnail(wallImageId) })
       queryClient.removeQueries({ queryKey: qk.walls.data(wallImageId) })
+      queryClient.removeQueries({ queryKey: qk.walls.original(wallImageId) })
       queryClient.removeQueries({ queryKey: qk.boulders.byWall(wallImageId) })
       await queryClient.invalidateQueries({ queryKey: qk.walls.list(gymId) })
     },

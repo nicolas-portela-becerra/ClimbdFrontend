@@ -47,6 +47,29 @@ export interface GetWallImageDataRequest {
      * 
      */
     wallImageId: number;
+    /**
+     * Image version (the wall's uploadedDate as epoch seconds). When it matches the current version the response is cached as immutable; otherwise it is revalidated with the ETag
+     */
+    v?: number;
+    /**
+     * ETag from a previous response. Returns 304 without the body when it still matches
+     */
+    ifNoneMatch?: string;
+}
+
+export interface GetWallImageOriginalRequest {
+    /**
+     * 
+     */
+    wallImageId: number;
+    /**
+     * Image version (the wall's uploadedDate as epoch seconds). When it matches the current version the response is cached as immutable; otherwise it is revalidated with the ETag
+     */
+    v?: number;
+    /**
+     * ETag from a previous response. Returns 304 without the body when it still matches
+     */
+    ifNoneMatch?: string;
 }
 
 export interface GetWallImageThumbnailRequest {
@@ -54,6 +77,14 @@ export interface GetWallImageThumbnailRequest {
      * 
      */
     wallImageId: number;
+    /**
+     * Image version (the wall's uploadedDate as epoch seconds). When it matches the current version the response is cached as immutable; otherwise it is revalidated with the ETag
+     */
+    v?: number;
+    /**
+     * ETag from a previous response. Returns 304 without the body when it still matches
+     */
+    ifNoneMatch?: string;
 }
 
 export interface ListWallImagesRequest {
@@ -85,9 +116,13 @@ export interface UpdateWallImageRequest {
      */
     wallName: string;
     /**
-     * New wall photo (JPEG, PNG, or WebP). Omit to keep the current one
+     * New wall photo (JPEG only, max 25 MB, max 50 MP). Omit to keep the current one
      */
     image?: Blob;
+    /**
+     * Store the photo at full resolution. Only applies when a new image is sent
+     */
+    fullResolution?: boolean;
 }
 
 export interface UploadWallImageRequest {
@@ -96,13 +131,17 @@ export interface UploadWallImageRequest {
      */
     gymId: number;
     /**
-     * Wall photo file (JPEG, PNG, or WebP)
+     * Wall photo file (JPEG only, max 25 MB, max 50 MP)
      */
     image: Blob;
     /**
      * Name of the physical wall (e.g. \"Cave\", \"Slab Left\")
      */
     wallName: string;
+    /**
+     * Store the photo at full resolution. Only applies when a new image is sent
+     */
+    fullResolution?: boolean;
 }
 
 /**
@@ -239,7 +278,15 @@ export class WallImagesApi extends runtime.BaseAPI {
 
         const queryParameters: any = {};
 
+        if (requestParameters['v'] != null) {
+            queryParameters['v'] = requestParameters['v'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['ifNoneMatch'] != null) {
+            headerParameters['If-None-Match'] = String(requestParameters['ifNoneMatch']);
+        }
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
@@ -262,7 +309,7 @@ export class WallImagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Download full wall image
+     * Download the wall image display copy (compressed, max 1920 px long side)
      */
     async getWallImageDataRaw(requestParameters: GetWallImageDataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<runtime.HttpFile>> {
         const requestOptions = await this.getWallImageDataRequestOpts(requestParameters);
@@ -272,10 +319,73 @@ export class WallImagesApi extends runtime.BaseAPI {
     }
 
     /**
-     * Download full wall image
+     * Download the wall image display copy (compressed, max 1920 px long side)
      */
     async getWallImageData(requestParameters: GetWallImageDataRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.HttpFile> {
         const response = await this.getWallImageDataRaw(requestParameters, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getWallImageOriginal without sending the request
+     */
+    async getWallImageOriginalRequestOpts(requestParameters: GetWallImageOriginalRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['wallImageId'] == null) {
+            throw new runtime.RequiredError(
+                'wallImageId',
+                'Required parameter "wallImageId" was null or undefined when calling getWallImageOriginal().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        if (requestParameters['v'] != null) {
+            queryParameters['v'] = requestParameters['v'];
+        }
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['ifNoneMatch'] != null) {
+            headerParameters['If-None-Match'] = String(requestParameters['ifNoneMatch']);
+        }
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/wall-images/{wallImageId}/original`;
+        urlPath = urlPath.replace('{wallImageId}', encodeURIComponent(String(requestParameters['wallImageId'])));
+
+        return {
+            path: urlPath,
+            method: 'GET',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Only walls uploaded with fullResolution have an original (see hasOriginal)
+     * Download the wall image at full resolution
+     */
+    async getWallImageOriginalRaw(requestParameters: GetWallImageOriginalRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<runtime.HttpFile>> {
+        const requestOptions = await this.getWallImageOriginalRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.BlobApiResponse(response);
+    }
+
+    /**
+     * Only walls uploaded with fullResolution have an original (see hasOriginal)
+     * Download the wall image at full resolution
+     */
+    async getWallImageOriginal(requestParameters: GetWallImageOriginalRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.HttpFile> {
+        const response = await this.getWallImageOriginalRaw(requestParameters, initOverrides);
         return await response.value();
     }
 
@@ -292,7 +402,15 @@ export class WallImagesApi extends runtime.BaseAPI {
 
         const queryParameters: any = {};
 
+        if (requestParameters['v'] != null) {
+            queryParameters['v'] = requestParameters['v'];
+        }
+
         const headerParameters: runtime.HTTPHeaders = {};
+
+        if (requestParameters['ifNoneMatch'] != null) {
+            headerParameters['If-None-Match'] = String(requestParameters['ifNoneMatch']);
+        }
 
         if (this.configuration && this.configuration.accessToken) {
             const token = this.configuration.accessToken;
@@ -454,6 +572,10 @@ export class WallImagesApi extends runtime.BaseAPI {
             formParams.append('image', requestParameters['image'] as any);
         }
 
+        if (requestParameters['fullResolution'] != null) {
+            formParams.append('fullResolution', requestParameters['fullResolution'] as any);
+        }
+
         if (requestParameters['wallName'] != null) {
             formParams.append('wallName', requestParameters['wallName'] as any);
         }
@@ -543,6 +665,10 @@ export class WallImagesApi extends runtime.BaseAPI {
 
         if (requestParameters['image'] != null) {
             formParams.append('image', requestParameters['image'] as any);
+        }
+
+        if (requestParameters['fullResolution'] != null) {
+            formParams.append('fullResolution', requestParameters['fullResolution'] as any);
         }
 
         if (requestParameters['wallName'] != null) {

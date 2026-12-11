@@ -1,7 +1,8 @@
 import { useRef, useState, type MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { WallHoldDtoSourceEnum } from '@api'
-import { useWallImageData } from '@/api/queries/useWallImageBlob'
+import { useWallImage } from '@/api/queries/useWallImage'
+import { useWallImageData, useWallImageOriginal } from '@/api/queries/useWallImageBlob'
 import { TrashIcon } from '@/shared/icons'
 import { area, pointInPolygon, toPath } from '@/shared/lib/polygon'
 import { BlobImage } from '@/shared/ui/BlobImage'
@@ -31,20 +32,48 @@ type HoldMapCanvasProps = {
 // to add a vertex.
 export function HoldMapCanvas({ wallImageId, label, editor }: HoldMapCanvasProps) {
   const { t } = useTranslation('holdMap')
-  const wall = useWallImageData(wallImageId)
+  // Walls with a full-resolution photo are mapped on it (its size is in the detail); the rest, and any
+  // failure, on the display copy.
+  const detail = useWallImage(wallImageId)
+  const { hasOriginal, widthPx, heightPx } = detail.data ?? {}
+  const full = hasOriginal === true && widthPx !== undefined && heightPx !== undefined
+  // null: no download progress known (the spinner shows).
+  const [percent, setPercent] = useState<number | null>(null)
+  const original = useWallImageOriginal(wallImageId, { enabled: full, onProgress: setPercent })
+  const display = useWallImageData(
+    wallImageId,
+    !detail.isPending && (!full || original.isError || original.data === null),
+  )
   const svgRef = useRef<SVGSVGElement>(null)
   const drag = useRef<Drag | null>(null)
   const [selectedKey, setSelectedKey] = useState<number | null>(null)
   const { holds, drawing } = editor
 
-  if (!wall.data) {
+  const image = original.data
+    ? { blob: original.data, width: widthPx ?? 0, height: heightPx ?? 0 }
+    : display.data
+  if (!image) {
     return (
       <div className="grid size-full place-items-center text-white">
-        <Spinner />
+        {percent === null || display.isFetching ? (
+          <Spinner />
+        ) : (
+          <div className="grid w-2/3 justify-items-center gap-2">
+            <progress
+              max={100}
+              value={percent}
+              aria-label={t('loadingPhoto')}
+              className="h-2 w-full appearance-none bg-white/20 [&::-moz-progress-bar]:bg-accent [&::-webkit-progress-bar]:bg-white/20 [&::-webkit-progress-value]:bg-accent"
+            />
+            <span aria-hidden="true" className="font-cond text-sm font-semibold">
+              {t('loadingPercent', { percent })}
+            </span>
+          </div>
+        )}
       </div>
     )
   }
-  const { blob, width, height } = wall.data
+  const { blob, width, height } = image
   const selected = drawing ? undefined : holds.find((hold) => hold.key === selectedKey)
 
   const matrix = () => svgRef.current?.getScreenCTM() ?? null
