@@ -10,7 +10,7 @@ export default function Register() {
   const { status } = useAuth()
   const navigate = useNavigate()
   const onRegistered = useCallback(
-    () => navigate('/login', { replace: true, state: { registered: true } }),
+    () => navigate('/login', { replace: true, state: { notice: 'accountCreated' } }),
     [navigate],
   )
 

@@ -497,7 +497,7 @@ async function example() {
     gymId: 56,
     // string | Name of the physical wall
     wallName: wallName_example,
-    // Blob | New wall photo (JPEG only, max 25 MB, max 50 MP). Omit to keep the current one (optional)
+    // Blob | New wall photo (JPEG or PNG, max 25 MB, max 50 MP). Omit to keep the current one (optional)
     image: BINARY_DATA_HERE,
     // boolean | Store the photo at full resolution. Only applies when a new image is sent (optional)
     fullResolution: true,
@@ -523,7 +523,7 @@ example().catch(console.error);
 | **wallImageId** | `number` |  | [Defaults to `undefined`] |
 | **gymId** | `number` | Gym the wall belongs to | [Defaults to `undefined`] |
 | **wallName** | `string` | Name of the physical wall | [Defaults to `undefined`] |
-| **image** | `Blob` | New wall photo (JPEG only, max 25 MB, max 50 MP). Omit to keep the current one | [Optional] [Defaults to `undefined`] |
+| **image** | `Blob` | New wall photo (JPEG or PNG, max 25 MB, max 50 MP). Omit to keep the current one | [Optional] [Defaults to `undefined`] |
 | **fullResolution** | `boolean` | Store the photo at full resolution. Only applies when a new image is sent | [Optional] [Defaults to `false`] |
 
 ### Return type
@@ -577,7 +577,7 @@ async function example() {
   const body = {
     // number
     gymId: 56,
-    // Blob | Wall photo file (JPEG only, max 25 MB, max 50 MP)
+    // Blob | Wall photo file (JPEG or PNG, max 25 MB, max 50 MP)
     image: BINARY_DATA_HERE,
     // string | Name of the physical wall (e.g. \\\"Cave\\\", \\\"Slab Left\\\")
     wallName: wallName_example,
@@ -603,7 +603,7 @@ example().catch(console.error);
 | Name | Type | Description  | Notes |
 |------------- | ------------- | ------------- | -------------|
 | **gymId** | `number` |  | [Defaults to `undefined`] |
-| **image** | `Blob` | Wall photo file (JPEG only, max 25 MB, max 50 MP) | [Defaults to `undefined`] |
+| **image** | `Blob` | Wall photo file (JPEG or PNG, max 25 MB, max 50 MP) | [Defaults to `undefined`] |
 | **wallName** | `string` | Name of the physical wall (e.g. \\\&quot;Cave\\\&quot;, \\\&quot;Slab Left\\\&quot;) | [Defaults to `undefined`] |
 | **fullResolution** | `boolean` | Store the photo at full resolution. Only applies when a new image is sent | [Optional] [Defaults to `false`] |
 

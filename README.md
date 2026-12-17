@@ -11,6 +11,7 @@ It is the client of [ClimbdBackend](https://github.com/nicolas-portela-becerra/C
 ### Authentication & Authorization
 
 - User registration and login
+- Account activation and password reset through emailed links
 - JWT access token kept in memory, refresh token in `localStorage`
 - Automatic token refresh and session expiry handling
 - Protected routes

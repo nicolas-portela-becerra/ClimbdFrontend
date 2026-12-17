@@ -1,5 +1,6 @@
 import type { ParseKeys } from 'i18next'
 import { Gender } from '@api'
+import { publicAuthApi, usersApi } from '@/api/client'
 import { apiErrorKind } from '@/shared/lib/apiError'
 import { login, register } from './session'
 
@@ -117,16 +118,71 @@ export async function registerAction(
     await register(name, email, password, gender)
     return { ok: true, fieldErrors: {}, values }
   } catch (error) {
-    const kind = apiErrorKind(error)
     const formError: AuthKey =
-      kind === 'conflict'
+      apiErrorKind(error) === 'conflict'
         ? 'errors.emailTaken'
-        : kind === 'invalid'
-          ? 'errors.invalid'
-          : kind === 'network'
-            ? 'errors.network'
-            : 'errors.unknown'
+        : requestErrorKey(error, 'errors.invalid')
     return { ok: false, fieldErrors: {}, formError, values }
+  }
+}
+
+// `invalid` is the message for a 400, the only status whose meaning depends on the form.
+function requestErrorKey(error: unknown, invalid: AuthKey): AuthKey {
+  const kind = apiErrorKind(error)
+  return kind === 'invalid' ? invalid : kind === 'network' ? 'errors.network' : 'errors.unknown'
+}
+
+export async function forgotPasswordAction(
+  _previous: AuthFormState,
+  data: FormData,
+): Promise<AuthFormState> {
+  const email = text(data, 'email').trim()
+  const values = { ...initialAuthFormState.values, email }
+
+  const { email: emailError } = validateCredentials({ email, password: '' }, false)
+  if (emailError) return { ok: false, fieldErrors: { email: emailError }, values }
+
+  try {
+    await usersApi.forgotPassword({ emailRequest: { email } })
+    return { ok: true, fieldErrors: {}, values }
+  } catch (error) {
+    const formError = requestErrorKey(error, 'errors.emailInvalid')
+    return { ok: false, fieldErrors: {}, formError, values }
+  }
+}
+
+export async function resetPasswordAction(
+  _previous: AuthFormState,
+  data: FormData,
+): Promise<AuthFormState> {
+  const token = text(data, 'token')
+  const password = text(data, 'password')
+
+  // The backend limit is 72 bytes, not characters. Checked here so that a 400 can only mean a bad link.
+  if (password.length < 8 || new TextEncoder().encode(password).length > 72) {
+    return { ...initialAuthFormState, fieldErrors: { password: 'errors.passwordLength' } }
+  }
+  if (password !== text(data, 'confirmPassword')) {
+    return { ...initialAuthFormState, fieldErrors: { confirmPassword: 'errors.passwordMismatch' } }
+  }
+
+  try {
+    await usersApi.resetPassword({ resetPasswordRequest: { token, password } })
+    return { ...initialAuthFormState, ok: true }
+  } catch (error) {
+    return { ...initialAuthFormState, formError: requestErrorKey(error, 'errors.invalidLink') }
+  }
+}
+
+export async function activateAction(
+  _previous: AuthFormState,
+  data: FormData,
+): Promise<AuthFormState> {
+  try {
+    await publicAuthApi.authActivate({ tokenRequest: { token: text(data, 'token') } })
+    return { ...initialAuthFormState, ok: true }
+  } catch (error) {
+    return { ...initialAuthFormState, formError: requestErrorKey(error, 'errors.invalidLink') }
   }
 }
 
