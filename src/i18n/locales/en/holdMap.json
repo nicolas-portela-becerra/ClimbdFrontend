@@ -2,6 +2,8 @@
   "title": "Map holds",
   "close": "Close",
   "photoLabel": "Wall photo with hold outlines",
+  "loadingPhoto": "Loading the photo",
+  "loadingPercent": "{{percent}}%",
   "hint": {
     "idle": "Tap a hold to select it, drag its corners, or tap a small dot on an edge to add a corner.",
     "drawing": "Tap around the hold to trace its outline. Tap the first point to close it."

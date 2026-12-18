@@ -29,16 +29,40 @@ import {
     DeactivatedUsersResponseToJSON,
 } from '../models/DeactivatedUsersResponse';
 import {
+    type EmailRequest,
+    EmailRequestFromJSON,
+    EmailRequestToJSON,
+} from '../models/EmailRequest';
+import {
     type ErrorResponse,
     ErrorResponseFromJSON,
     ErrorResponseToJSON,
 } from '../models/ErrorResponse';
+import {
+    type ResetPasswordRequest,
+    ResetPasswordRequestFromJSON,
+    ResetPasswordRequestToJSON,
+} from '../models/ResetPasswordRequest';
 
 export interface ActivateUsersRequest {
     /**
      * 
      */
     requestBody: Array<number>;
+}
+
+export interface ForgotPasswordRequest {
+    /**
+     * 
+     */
+    emailRequest: EmailRequest;
+}
+
+export interface ResetPasswordOperationRequest {
+    /**
+     * 
+     */
+    resetPasswordRequest: ResetPasswordRequest;
 }
 
 /**
@@ -99,6 +123,54 @@ export class UsersApi extends runtime.BaseAPI {
     async activateUsers(requestParameters: ActivateUsersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ActivateUsers200Response> {
         const response = await this.activateUsersRaw(requestParameters, initOverrides);
         return await response.value();
+    }
+
+    /**
+     * Creates request options for forgotPassword without sending the request
+     */
+    async forgotPasswordRequestOpts(requestParameters: ForgotPasswordRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['emailRequest'] == null) {
+            throw new runtime.RequiredError(
+                'emailRequest',
+                'Required parameter "emailRequest" was null or undefined when calling forgotPassword().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/api/users/forgot-password`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EmailRequestToJSON(requestParameters['emailRequest']),
+        };
+    }
+
+    /**
+     * Public. Always returns 202 for a well-formed email, whether or not an account exists, so it can\'t be used to find out which emails are registered.
+     * Request a password reset email
+     */
+    async forgotPasswordRaw(requestParameters: ForgotPasswordRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.forgotPasswordRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Public. Always returns 202 for a well-formed email, whether or not an account exists, so it can\'t be used to find out which emails are registered.
+     * Request a password reset email
+     */
+    async forgotPassword(requestParameters: ForgotPasswordRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.forgotPasswordRaw(requestParameters, initOverrides);
     }
 
     /**
@@ -191,6 +263,54 @@ export class UsersApi extends runtime.BaseAPI {
     async getDeactivated(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<DeactivatedUsersResponse> {
         const response = await this.getDeactivatedRaw(initOverrides);
         return await response.value();
+    }
+
+    /**
+     * Creates request options for resetPassword without sending the request
+     */
+    async resetPasswordRequestOpts(requestParameters: ResetPasswordOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['resetPasswordRequest'] == null) {
+            throw new runtime.RequiredError(
+                'resetPasswordRequest',
+                'Required parameter "resetPasswordRequest" was null or undefined when calling resetPassword().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/api/users/reset-password`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ResetPasswordRequestToJSON(requestParameters['resetPasswordRequest']),
+        };
+    }
+
+    /**
+     * Public. The token is single use and lasts 30 minutes. Also activates the account and logs the user out of every device.
+     * Set a new password with the emailed token
+     */
+    async resetPasswordRaw(requestParameters: ResetPasswordOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.resetPasswordRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Public. The token is single use and lasts 30 minutes. Also activates the account and logs the user out of every device.
+     * Set a new password with the emailed token
+     */
+    async resetPassword(requestParameters: ResetPasswordOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.resetPasswordRaw(requestParameters, initOverrides);
     }
 
 }

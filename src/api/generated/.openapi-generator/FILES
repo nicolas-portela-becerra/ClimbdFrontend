@@ -38,6 +38,7 @@ docs/CreateGymRequest.md
 docs/CreateHoldRequest.md
 docs/CurrentUserResponse.md
 docs/DeactivatedUsersResponse.md
+docs/EmailRequest.md
 docs/ErrorResponse.md
 docs/FontGrade.md
 docs/Gender.md
@@ -55,8 +56,10 @@ docs/OAuthRequest.md
 docs/PageResponse.md
 docs/RefreshRequest.md
 docs/RegisterRequest.md
+docs/ResetPasswordRequest.md
 docs/SaveWallHoldMapRequest.md
 docs/SubmitCompetitionResultsRequest.md
+docs/TokenRequest.md
 docs/UpdateAscentRequest.md
 docs/UpdateBoulderRequest.md
 docs/UpdateGymRequest.md
@@ -100,6 +103,7 @@ models/CreateGymRequest.ts
 models/CreateHoldRequest.ts
 models/CurrentUserResponse.ts
 models/DeactivatedUsersResponse.ts
+models/EmailRequest.ts
 models/ErrorResponse.ts
 models/FontGrade.ts
 models/Gender.ts
@@ -116,8 +120,10 @@ models/OAuthRequest.ts
 models/PageResponse.ts
 models/RefreshRequest.ts
 models/RegisterRequest.ts
+models/ResetPasswordRequest.ts
 models/SaveWallHoldMapRequest.ts
 models/SubmitCompetitionResultsRequest.ts
+models/TokenRequest.ts
 models/UpdateAscentRequest.ts
 models/UpdateBoulderRequest.ts
 models/UpdateGymRequest.ts

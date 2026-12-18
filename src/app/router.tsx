@@ -34,6 +34,10 @@ export const router = createBrowserRouter([
         children: [
           { path: '/login', lazy: page(() => import('@/routes/login')) },
           { path: '/register', lazy: page(() => import('@/routes/register')) },
+          { path: '/forgot-password', lazy: page(() => import('@/routes/forgot-password')) },
+          // The paths of the emailed links, set by the backend (`#token=…`).
+          { path: '/reset-password', lazy: page(() => import('@/routes/reset-password')) },
+          { path: '/activate', lazy: page(() => import('@/routes/activate')) },
         ],
       },
       {

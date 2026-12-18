@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { CompetitionBoulderDto } from '@api'
 import { useWallHoldMap } from '@/api/queries/useWallHoldMap'
-import { useWallImageData } from '@/api/queries/useWallImageBlob'
 import { BackIcon, ChevronIcon, MinusIcon, PlusIcon } from '@/shared/icons'
 import { cn } from '@/shared/lib/cn'
 import { BoulderHolds } from '@/shared/ui/BoulderHolds'
@@ -39,7 +38,6 @@ export function CompetitionBoulderViewer({
   const [shown, setShown] = useState(boulder)
   if (boulder && boulder !== shown) setShown(boulder)
 
-  const wall = useWallImageData(shown?.wallImageId ?? 0)
   const holdMap = useWallHoldMap(shown?.wallImageId ?? 0, shown?.wallImageId !== undefined)
   const entry = useEntry(userId, competitionId)
   const boulderId = shown?.id ?? 0
@@ -55,11 +53,9 @@ export function CompetitionBoulderViewer({
     >
       <div className="absolute inset-0 animate-stage-in touch-none bg-neutral-900 motion-reduce:animate-none">
         <ZoomPan>
-          {wall.data ? (
+          {shown?.wallImageId !== undefined ? (
             <BoulderHolds
-              blob={wall.data.blob}
-              width={wall.data.width}
-              height={wall.data.height}
+              wallImageId={shown.wallImageId}
               holds={shown?.holds ?? []}
               map={holdMap.data}
               label={t('viewer.photoLabel', { name: shown?.name ?? '' })}

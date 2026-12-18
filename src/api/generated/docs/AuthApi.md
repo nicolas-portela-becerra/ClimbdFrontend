@@ -4,6 +4,7 @@ All URIs are relative to *http://localhost:8080*
 
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
+| [**authActivate**](AuthApi.md#authactivate) | **POST** /api/auth/activate | Activate an account with the emailed token |
 | [**authLogin**](AuthApi.md#authlogin) | **POST** /api/auth/login | Login with email and password |
 | [**authLogout**](AuthApi.md#authlogout) | **POST** /api/auth/logout | Logout (revoke a refresh token) |
 | [**authLogoutAll**](AuthApi.md#authlogoutall) | **POST** /api/auth/logout-all | Logout from all devices |
@@ -11,7 +12,76 @@ All URIs are relative to *http://localhost:8080*
 | [**authOauthGoogle**](AuthApi.md#authoauthgoogle) | **POST** /api/auth/oauth/google | Sign in with Google |
 | [**authRefresh**](AuthApi.md#authrefresh) | **POST** /api/auth/refresh | Refresh access token |
 | [**authRegister**](AuthApi.md#authregister) | **POST** /api/auth/register | Register a new user |
+| [**authResendActivation**](AuthApi.md#authresendactivation) | **POST** /api/auth/resend-activation | Request a new activation email |
 
+
+
+## authActivate
+
+> authActivate(tokenRequest)
+
+Activate an account with the emailed token
+
+Public. The token is single use and lasts 24 hours.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  AuthApi,
+} from '';
+import type { AuthActivateRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const api = new AuthApi();
+
+  const body = {
+    // TokenRequest
+    tokenRequest: ...,
+  } satisfies AuthActivateRequest;
+
+  try {
+    const data = await api.authActivate(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **tokenRequest** | [TokenRequest](TokenRequest.md) |  | |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | Account activated |  -  |
+| **400** | Invalid, expired or already used token |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
 
 ## authLogin
@@ -412,7 +482,7 @@ No authorization required
 
 ## authRegister
 
-> AuthResponse authRegister(registerRequest)
+> authRegister(registerRequest)
 
 Register a new user
 
@@ -455,7 +525,7 @@ example().catch(console.error);
 
 ### Return type
 
-[**AuthResponse**](AuthResponse.md)
+`void` (Empty response body)
 
 ### Authorization
 
@@ -470,7 +540,75 @@ No authorization required
 ### HTTP response details
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-| **201** | User registered successfully |  -  |
+| **201** | User registered. The account stays inactive until the emailed link is used |  -  |
+| **400** | Invalid input |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## authResendActivation
+
+> authResendActivation(emailRequest)
+
+Request a new activation email
+
+Public. Always returns 202 for a well-formed email, whether or not an account exists, so it can\&#39;t be used to find out which emails are registered.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  AuthApi,
+} from '';
+import type { AuthResendActivationRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const api = new AuthApi();
+
+  const body = {
+    // EmailRequest
+    emailRequest: ...,
+  } satisfies AuthResendActivationRequest;
+
+  try {
+    const data = await api.authResendActivation(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **emailRequest** | [EmailRequest](EmailRequest.md) |  | |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Request accepted |  -  |
 | **400** | Invalid input |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)

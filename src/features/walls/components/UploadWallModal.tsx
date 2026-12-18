@@ -39,6 +39,7 @@ function UploadForm({
   const { t } = useTranslation('walls')
   const upload = useUploadWallImage(gymId)
   const photo = useRef<File | null>(null)
+  const fullResolution = useRef(false)
 
   const submit = async (_previous: UploadFormState, data: FormData): Promise<UploadFormState> => {
     const rawName = data.get('name')
@@ -49,13 +50,16 @@ function UploadForm({
     const fieldErrors: UploadFormState['fieldErrors'] = {}
     const nameError = validateWallName(name)
     if (nameError) fieldErrors.name = nameError
-    // The rotated copy can be bigger than the original, so the size is checked on the final file.
     const photoError = file ? validatePhoto(file) : 'errors.photoRequired'
     if (photoError) fieldErrors.photo = photoError
     if (Object.keys(fieldErrors).length > 0 || !file) return { ok: false, fieldErrors, values }
 
     try {
-      await upload.mutateAsync({ image: file, wallName: name })
+      await upload.mutateAsync({
+        image: file,
+        wallName: name,
+        fullResolution: fullResolution.current,
+      })
       onUploaded()
       return { ok: true, fieldErrors: {}, values }
     } catch (error) {
@@ -73,8 +77,9 @@ function UploadForm({
         </p>
       ) : null}
       <PhotoPicker
-        onChange={(file) => {
+        onChange={(file, full) => {
           photo.current = file
+          fullResolution.current = full
         }}
         error={state.fieldErrors.photo ? t(state.fieldErrors.photo) : undefined}
       />

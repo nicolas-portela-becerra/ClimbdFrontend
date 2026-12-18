@@ -60,9 +60,17 @@ export interface WallImageDetail {
      */
     thumbnailUrl?: string;
     /**
+     * Whether a full-resolution original is stored (served by /original)
+     */
+    hasOriginal?: boolean;
+    /**
      * 
      */
     imageUrl?: string;
+    /**
+     * Null when hasOriginal is false
+     */
+    originalUrl?: string;
 }
 
 /**
@@ -92,7 +100,9 @@ export function WallImageDetailFromJSONTyped(json: any, ignoreDiscriminator: boo
         'uploadedBy': json['uploadedBy'] == null ? undefined : json['uploadedBy'],
         'uploadedDate': json['uploadedDate'] == null ? undefined : (parseDateTime(json['uploadedDate'])),
         'thumbnailUrl': json['thumbnailUrl'] == null ? undefined : json['thumbnailUrl'],
+        'hasOriginal': json['hasOriginal'] == null ? undefined : json['hasOriginal'],
         'imageUrl': json['imageUrl'] == null ? undefined : json['imageUrl'],
+        'originalUrl': json['originalUrl'] == null ? undefined : json['originalUrl'],
     };
 }
 
@@ -117,7 +127,9 @@ export function WallImageDetailToJSONTyped(value?: WallImageDetail | null, ignor
         'uploadedBy': value['uploadedBy'],
         'uploadedDate': value['uploadedDate'] == null ? value['uploadedDate'] : serializeDateTime(value['uploadedDate']),
         'thumbnailUrl': value['thumbnailUrl'],
+        'hasOriginal': value['hasOriginal'],
         'imageUrl': value['imageUrl'],
+        'originalUrl': value['originalUrl'],
     };
 }
 

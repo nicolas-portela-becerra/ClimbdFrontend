@@ -1,36 +1,28 @@
 import { useState, type ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { RotateIcon } from '@/shared/icons'
 import { useFieldError } from '@/shared/hooks/useFieldError'
 import { cn } from '@/shared/lib/cn'
-import { Button } from '@/shared/ui/Button'
-import { ACCEPTED_IMAGE_TYPES } from '@/shared/lib/images'
-import { rotatePhoto, validatePhoto } from '../photo'
+import { validatePhoto, WALL_PHOTO_TYPES } from '../photo'
 
 type PhotoPickerProps = {
-  // Called with the file to upload (rotation already applied), or null when there is none.
-  onChange: (photo: File | null) => void
+  // Called with the file to upload (or null when there is none) and whether to store it at full
+  // resolution.
+  onChange: (photo: File | null, fullResolution: boolean) => void
   error: string | undefined
   // The photo the wall has now (when editing): shown until another one is chosen.
   current?: Blob | undefined
 }
 
-// File picker with a preview and a rotate button. The rotation is always applied to the original
-// file, so rotating several times never re-compresses an already re-compressed image.
+// File picker with a preview. The full-resolution choice only applies to a new photo, so it shows once
+// one is picked.
 export function PhotoPicker({ onChange, error: errorProp, current }: PhotoPickerProps) {
   const { t } = useTranslation('walls')
   const { error: fieldError, dismiss } = useFieldError(errorProp)
-  const [original, setOriginal] = useState<File | null>(null)
-  const [rotation, setRotation] = useState(0)
   const [shown, setShown] = useState<File | null>(null)
+  const [fullResolution, setFullResolution] = useState(false)
   const [pickError, setPickError] = useState<string | null>(null)
   const error = pickError ?? fieldError
   const preview = shown ?? current
-
-  const show = (file: File | null) => {
-    setShown(file)
-    onChange(file)
-  }
 
   const pick = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
@@ -43,20 +35,8 @@ export function PhotoPicker({ onChange, error: errorProp, current }: PhotoPicker
       return
     }
     setPickError(null)
-    setOriginal(file)
-    setRotation(0)
-    show(file)
-  }
-
-  const rotate = async () => {
-    if (!original) return
-    const next = (rotation + 90) % 360
-    setRotation(next)
-    try {
-      show(next === 0 ? original : await rotatePhoto(original, next))
-    } catch {
-      setPickError(t('errors.unknown'))
-    }
+    setShown(file)
+    onChange(file, fullResolution)
   }
 
   return (
@@ -64,6 +44,7 @@ export function PhotoPicker({ onChange, error: errorProp, current }: PhotoPicker
       <span className="font-cond text-sm font-semibold tracking-wide uppercase">
         {t('upload.photo')}
       </span>
+      <p className="text-sm text-muted">{t('upload.hint')}</p>
       <div className="grid min-h-56 place-items-center bg-neutral-800">
         {preview ? (
           <img
@@ -79,31 +60,35 @@ export function PhotoPicker({ onChange, error: errorProp, current }: PhotoPicker
           />
         ) : null}
       </div>
-      <div className="grid grid-cols-[1fr_auto] gap-2">
-        <label
-          className={cn(
-            'flex min-h-12 cursor-pointer items-center justify-center border-2 border-ink bg-surface px-4 font-cond text-lg font-bold tracking-wide uppercase',
-            'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink',
-          )}
-        >
+      <label
+        className={cn(
+          'flex min-h-12 cursor-pointer items-center justify-center border-2 border-ink bg-surface px-4 font-cond text-lg font-bold tracking-wide uppercase',
+          'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink',
+        )}
+      >
+        {/* With accept limited to JPEG/PNG, iOS converts HEIC photos to JPEG when picking. */}
+        <input
+          type="file"
+          accept={WALL_PHOTO_TYPES.join(',')}
+          onChange={pick}
+          className="sr-only"
+        />
+        {preview ? t('upload.change') : t('upload.choose')}
+      </label>
+      {shown ? (
+        <label className="flex min-h-11 cursor-pointer items-center gap-3 font-semibold">
           <input
-            type="file"
-            accept={ACCEPTED_IMAGE_TYPES.join(',')}
-            onChange={pick}
-            className="sr-only"
+            type="checkbox"
+            checked={fullResolution}
+            onChange={(event) => {
+              setFullResolution(event.target.checked)
+              onChange(shown, event.target.checked)
+            }}
+            className="size-5 accent-accent"
           />
-          {preview ? t('upload.change') : t('upload.choose')}
+          {t('upload.fullResolution')}
         </label>
-        <Button
-          type="button"
-          disabled={!shown}
-          onClick={() => void rotate()}
-          aria-label={t('upload.rotate')}
-          className="min-h-12 w-12 px-0"
-        >
-          <RotateIcon className="size-6" />
-        </Button>
-      </div>
+      ) : null}
       {error ? <p className="text-sm font-semibold text-error">{error}</p> : null}
     </div>
   )

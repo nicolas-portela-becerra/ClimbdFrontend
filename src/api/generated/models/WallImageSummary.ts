@@ -59,6 +59,10 @@ export interface WallImageSummary {
      * 
      */
     thumbnailUrl?: string;
+    /**
+     * Whether a full-resolution original is stored (served by /original)
+     */
+    hasOriginal?: boolean;
 }
 
 /**
@@ -88,6 +92,7 @@ export function WallImageSummaryFromJSONTyped(json: any, ignoreDiscriminator: bo
         'uploadedBy': json['uploadedBy'] == null ? undefined : json['uploadedBy'],
         'uploadedDate': json['uploadedDate'] == null ? undefined : (parseDateTime(json['uploadedDate'])),
         'thumbnailUrl': json['thumbnailUrl'] == null ? undefined : json['thumbnailUrl'],
+        'hasOriginal': json['hasOriginal'] == null ? undefined : json['hasOriginal'],
     };
 }
 
@@ -112,6 +117,7 @@ export function WallImageSummaryToJSONTyped(value?: WallImageSummary | null, ign
         'uploadedBy': value['uploadedBy'],
         'uploadedDate': value['uploadedDate'] == null ? value['uploadedDate'] : serializeDateTime(value['uploadedDate']),
         'thumbnailUrl': value['thumbnailUrl'],
+        'hasOriginal': value['hasOriginal'],
     };
 }
 

@@ -2,6 +2,8 @@
   "title": "Mapear presas",
   "close": "Cerrar",
   "photoLabel": "Foto del muro con los contornos de las presas",
+  "loadingPhoto": "Cargando la foto",
+  "loadingPercent": "{{percent}} %",
   "hint": {
     "idle": "Toca una presa para seleccionarla, arrastra sus esquinas o toca un punto pequeño de un borde para añadir una esquina.",
     "drawing": "Toca alrededor de la presa para trazar su contorno. Toca el primer punto para cerrarlo."

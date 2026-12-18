@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import type { BoulderResponseDto } from '@api'
 import { useBoulder } from '@/api/queries/useBoulder'
 import { useWallHoldMap } from '@/api/queries/useWallHoldMap'
-import { useWallImageData } from '@/api/queries/useWallImageBlob'
 import { BackIcon } from '@/shared/icons'
 import { cn } from '@/shared/lib/cn'
 import { IconButton } from '@/shared/ui/IconButton'
@@ -48,7 +47,6 @@ export function BoulderViewer({
   if (boulderId !== undefined && boulderId !== shownId) setShownId(boulderId)
 
   const boulder = useBoulder(shownId ?? 0, shownId !== undefined)
-  const wall = useWallImageData(wallImageId)
   const holdMap = useWallHoldMap(wallImageId)
 
   // A boulder that can't be loaded just leaves the page showing the list.
@@ -62,16 +60,12 @@ export function BoulderViewer({
     >
       <div className="absolute inset-0 animate-stage-in touch-none bg-neutral-900 motion-reduce:animate-none">
         <ZoomPan>
-          {wall.data ? (
-            <BoulderHolds
-              blob={wall.data.blob}
-              width={wall.data.width}
-              height={wall.data.height}
-              holds={boulder.data?.holds ?? []}
-              map={holdMap.data}
-              label={t('viewer.photoLabel', { name: boulder.data?.name ?? '' })}
-            />
-          ) : null}
+          <BoulderHolds
+            wallImageId={wallImageId}
+            holds={boulder.data?.holds ?? []}
+            map={holdMap.data}
+            label={t('viewer.photoLabel', { name: boulder.data?.name ?? '' })}
+          />
         </ZoomPan>
       </div>
 

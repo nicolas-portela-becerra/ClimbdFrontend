@@ -14,7 +14,7 @@ export function WallRow({
   canManage: boolean
 }) {
   const name = wall.wallName ?? ''
-  const thumbnail = useWallImageThumbnail(wall.id ?? 0)
+  const thumbnail = useWallImageThumbnail(wall.id ?? 0, wall.uploadedDate)
 
   return (
     <li className="relative">
