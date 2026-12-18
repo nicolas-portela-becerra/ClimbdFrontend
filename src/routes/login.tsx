@@ -14,10 +14,11 @@ export default function Login() {
   if (status === 'loading') return <Spinner className="mx-auto" />
   if (status === 'authenticated') return <Navigate to={safeNext(params.get('next'))} replace />
 
-  const registered = (location.state as { registered?: boolean } | null)?.registered === true
-  // One notice at a time: the account-created one wins over the session-expired one.
-  const notice = registered
-    ? { text: t('notices.accountCreated'), tone: 'success' as const }
+  const success = (location.state as { notice?: 'accountCreated' | 'passwordChanged' } | null)
+    ?.notice
+  // One notice at a time: the success one wins over the session-expired one.
+  const notice = success
+    ? { text: t(`notices.${success}`), tone: 'success' as const }
     : endReason === 'expired'
       ? { text: t('notices.sessionExpired'), tone: 'info' as const }
       : undefined

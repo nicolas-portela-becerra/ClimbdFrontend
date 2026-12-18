@@ -116,7 +116,7 @@ export interface UpdateWallImageRequest {
      */
     wallName: string;
     /**
-     * New wall photo (JPEG only, max 25 MB, max 50 MP). Omit to keep the current one
+     * New wall photo (JPEG or PNG, max 25 MB, max 50 MP). Omit to keep the current one
      */
     image?: Blob;
     /**
@@ -131,7 +131,7 @@ export interface UploadWallImageRequest {
      */
     gymId: number;
     /**
-     * Wall photo file (JPEG only, max 25 MB, max 50 MP)
+     * Wall photo file (JPEG or PNG, max 25 MB, max 50 MP)
      */
     image: Blob;
     /**

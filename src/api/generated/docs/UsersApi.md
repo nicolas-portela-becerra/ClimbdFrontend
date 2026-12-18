@@ -5,8 +5,10 @@ All URIs are relative to *http://localhost:8080*
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
 | [**activateUsers**](UsersApi.md#activateusers) | **POST** /api/users/activate-users | Activate users by their IDs |
+| [**forgotPassword**](UsersApi.md#forgotpassword) | **POST** /api/users/forgot-password | Request a password reset email |
 | [**getCurrentUser**](UsersApi.md#getcurrentuser) | **GET** /api/users/me | Get the logged-in user with their per-gym roles |
 | [**getDeactivated**](UsersApi.md#getdeactivated) | **GET** /api/users/deactivated | Get all deactivated users |
+| [**resetPassword**](UsersApi.md#resetpasswordoperation) | **POST** /api/users/reset-password | Set a new password with the emailed token |
 
 
 
@@ -79,6 +81,74 @@ example().catch(console.error);
 | **401** | Missing or invalid access token |  -  |
 | **403** | Forbidden - admin only |  -  |
 | **500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## forgotPassword
+
+> forgotPassword(emailRequest)
+
+Request a password reset email
+
+Public. Always returns 202 for a well-formed email, whether or not an account exists, so it can\&#39;t be used to find out which emails are registered.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  UsersApi,
+} from '';
+import type { ForgotPasswordRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const api = new UsersApi();
+
+  const body = {
+    // EmailRequest
+    emailRequest: ...,
+  } satisfies ForgotPasswordRequest;
+
+  try {
+    const data = await api.forgotPassword(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **emailRequest** | [EmailRequest](EmailRequest.md) |  | |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **202** | Request accepted |  -  |
+| **400** | Invalid input |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 
@@ -208,6 +278,74 @@ This endpoint does not need any parameter.
 | **401** | Missing or invalid access token |  -  |
 | **403** | Forbidden - admin only |  -  |
 | **500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## resetPassword
+
+> resetPassword(resetPasswordRequest)
+
+Set a new password with the emailed token
+
+Public. The token is single use and lasts 30 minutes. Also activates the account and logs the user out of every device.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  UsersApi,
+} from '';
+import type { ResetPasswordOperationRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const api = new UsersApi();
+
+  const body = {
+    // ResetPasswordRequest
+    resetPasswordRequest: ...,
+  } satisfies ResetPasswordOperationRequest;
+
+  try {
+    const data = await api.resetPassword(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **resetPasswordRequest** | [ResetPasswordRequest](ResetPasswordRequest.md) |  | |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+No authorization required
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | Password changed |  -  |
+| **400** | Invalid password, or an invalid, expired or already used token |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

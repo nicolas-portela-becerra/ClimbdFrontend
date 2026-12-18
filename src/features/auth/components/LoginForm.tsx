@@ -1,5 +1,6 @@
 import { useActionState, useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 import { cn } from '@/shared/lib/cn'
 import { Button } from '@/shared/ui/Button'
 import { TextField } from '@/shared/ui/TextField'
@@ -8,7 +9,7 @@ import { initialAuthFormState, loginAction } from '../actions'
 const NOTICE_MS = 5000
 
 type LoginFormProps = {
-  // Message shown above the form (account created, session expired).
+  // Message shown above the form (account created, password changed, session expired).
   notice?: { text: string; tone: 'success' | 'info' } | undefined
 }
 
@@ -17,9 +18,10 @@ export function LoginForm({ notice }: LoginFormProps) {
   const [state, action, pending] = useActionState(loginAction, initialAuthFormState)
   const [noticeHidden, setNoticeHidden] = useState(false)
 
-  // The notice goes away after 5 s or as soon as the user presses Log in.
+  // The notice goes away as soon as the user presses Log in. Info ones also after 5 s; success ones
+  // stay, because they can ask the user to do something (check their email).
   useEffect(() => {
-    if (!notice) return
+    if (notice?.tone !== 'info') return
     const id = setTimeout(() => setNoticeHidden(true), NOTICE_MS)
     return () => clearTimeout(id)
   }, [notice])
@@ -57,7 +59,13 @@ export function LoginForm({ notice }: LoginFormProps) {
         label={t('fields.password')}
         error={state.fieldErrors.password ? t(state.fieldErrors.password) : undefined}
       />
-      <Button type="submit" variant="primary" loading={pending} className="mt-2">
+      <Link
+        to="/forgot-password"
+        className="inline-flex min-h-11 items-center justify-self-end font-semibold text-accent underline underline-offset-4"
+      >
+        {t('login.toForgotPassword')}
+      </Link>
+      <Button type="submit" variant="primary" loading={pending}>
         {t('login.submit')}
       </Button>
     </form>

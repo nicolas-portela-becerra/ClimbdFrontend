@@ -19,6 +19,11 @@ import {
     AuthResponseToJSON,
 } from '../models/AuthResponse';
 import {
+    type EmailRequest,
+    EmailRequestFromJSON,
+    EmailRequestToJSON,
+} from '../models/EmailRequest';
+import {
     type ErrorResponse,
     ErrorResponseFromJSON,
     ErrorResponseToJSON,
@@ -43,6 +48,18 @@ import {
     RegisterRequestFromJSON,
     RegisterRequestToJSON,
 } from '../models/RegisterRequest';
+import {
+    type TokenRequest,
+    TokenRequestFromJSON,
+    TokenRequestToJSON,
+} from '../models/TokenRequest';
+
+export interface AuthActivateRequest {
+    /**
+     * 
+     */
+    tokenRequest: TokenRequest;
+}
 
 export interface AuthLoginRequest {
     /**
@@ -86,10 +103,65 @@ export interface AuthRegisterRequest {
     registerRequest: RegisterRequest;
 }
 
+export interface AuthResendActivationRequest {
+    /**
+     * 
+     */
+    emailRequest: EmailRequest;
+}
+
 /**
  * 
  */
 export class AuthApi extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for authActivate without sending the request
+     */
+    async authActivateRequestOpts(requestParameters: AuthActivateRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['tokenRequest'] == null) {
+            throw new runtime.RequiredError(
+                'tokenRequest',
+                'Required parameter "tokenRequest" was null or undefined when calling authActivate().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/api/auth/activate`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: TokenRequestToJSON(requestParameters['tokenRequest']),
+        };
+    }
+
+    /**
+     * Public. The token is single use and lasts 24 hours.
+     * Activate an account with the emailed token
+     */
+    async authActivateRaw(requestParameters: AuthActivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.authActivateRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Public. The token is single use and lasts 24 hours.
+     * Activate an account with the emailed token
+     */
+    async authActivate(requestParameters: AuthActivateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.authActivateRaw(requestParameters, initOverrides);
+    }
 
     /**
      * Creates request options for authLogin without sending the request
@@ -405,19 +477,66 @@ export class AuthApi extends runtime.BaseAPI {
     /**
      * Register a new user
      */
-    async authRegisterRaw(requestParameters: AuthRegisterRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AuthResponse>> {
+    async authRegisterRaw(requestParameters: AuthRegisterRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
         const requestOptions = await this.authRegisterRequestOpts(requestParameters);
         const response = await this.request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => AuthResponseFromJSON(jsonValue));
+        return new runtime.VoidApiResponse(response);
     }
 
     /**
      * Register a new user
      */
-    async authRegister(requestParameters: AuthRegisterRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AuthResponse> {
-        const response = await this.authRegisterRaw(requestParameters, initOverrides);
-        return await response.value();
+    async authRegister(requestParameters: AuthRegisterRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.authRegisterRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for authResendActivation without sending the request
+     */
+    async authResendActivationRequestOpts(requestParameters: AuthResendActivationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['emailRequest'] == null) {
+            throw new runtime.RequiredError(
+                'emailRequest',
+                'Required parameter "emailRequest" was null or undefined when calling authResendActivation().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/api/auth/resend-activation`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EmailRequestToJSON(requestParameters['emailRequest']),
+        };
+    }
+
+    /**
+     * Public. Always returns 202 for a well-formed email, whether or not an account exists, so it can\'t be used to find out which emails are registered.
+     * Request a new activation email
+     */
+    async authResendActivationRaw(requestParameters: AuthResendActivationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.authResendActivationRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Public. Always returns 202 for a well-formed email, whether or not an account exists, so it can\'t be used to find out which emails are registered.
+     * Request a new activation email
+     */
+    async authResendActivation(requestParameters: AuthResendActivationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.authResendActivationRaw(requestParameters, initOverrides);
     }
 
 }
