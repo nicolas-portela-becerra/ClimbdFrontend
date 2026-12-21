@@ -113,6 +113,14 @@ export function useHoldMapEditor(initial: MapHold[] = [], initialDirty = false) 
         const moved = { ...hold, source: WallHoldDtoSourceEnum.Manual, polygon }
         return { ...s, holds: s.holds.map((h) => (h.key === key ? moved : h)) }
       }),
+    // Moves the whole outline (call beginEdit first). Same shape and id, so linked boulder holds follow.
+    moveHold: (key: number, polygon: Polygon) =>
+      setState((s) => ({
+        ...s,
+        holds: s.holds.map((h) =>
+          h.key === key ? { ...h, source: WallHoldDtoSourceEnum.Manual, polygon } : h,
+        ),
+      })),
     insertVertex: (key: number, index: number, point: [number, number]) =>
       commit((holds) =>
         holds.map((hold) =>

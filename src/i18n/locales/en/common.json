@@ -32,6 +32,6 @@
   "zoom": {
     "in": "Zoom in",
     "out": "Zoom out",
-    "reset": "Reset zoom"
+    "reset": "Reset zoom ({{level}}×)"
   }
 }

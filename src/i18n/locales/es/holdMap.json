@@ -5,10 +5,10 @@
   "loadingPhoto": "Cargando la foto",
   "loadingPercent": "{{percent}} %",
   "hint": {
-    "idle": "Toca una presa para seleccionarla, arrastra sus esquinas o toca un punto pequeño de un borde para añadir una esquina.",
+    "idle": "Toca una presa para seleccionarla, arrástrala desde dentro para moverla, arrastra sus esquinas o toca un punto pequeño de un borde para añadir una esquina.",
     "drawing": "Toca alrededor de la presa para trazar su contorno. Toca el primer punto para cerrarlo."
   },
-  "stale": "Estos contornos se dibujaron en la foto anterior. Ajústalos y guarda para volver a activarlos.",
+  "stale": "Estos contornos se dibujaron en la foto anterior. Toca una presa y arrástrala a su sitio; guarda para volver a activarlos.",
   "count_one": "{{count}} presa",
   "count_other": "{{count}} presas",
   "actions": {
