@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { area, centroid, enclosingCircle, pointInPolygon, toPath } from './polygon'
+import { area, centroid, enclosingCircle, pointInPolygon, toPath, translate } from './polygon'
 
 const square = [
   [0.2, 0.2],
@@ -28,5 +28,17 @@ describe('polygon', () => {
 
   it('builds an SVG path in pixels', () => {
     expect(toPath(square, 100, 100)).toBe('M20 20L40 20L40 40L20 40Z')
+  })
+
+  it('moves an outline, stopping at the photo edge without deforming it', () => {
+    expect(translate(square, 0.1, -0.1)[0]?.[0]).toBeCloseTo(0.3)
+    expect(translate(square, 0.1, -0.1)[0]?.[1]).toBeCloseTo(0.1)
+    // Far past the bottom right corner: stops there, still 0.2 × 0.2.
+    const moved = translate(square, 5, 5)
+    expect(moved[2]).toEqual([1, 1])
+    expect(moved[0]?.[0]).toBeCloseTo(0.8)
+    expect(moved[0]?.[1]).toBeCloseTo(0.8)
+    expect(translate(square, -5, 0)[0]).toEqual([0, 0.2])
+    expect(moved.flat().every((v) => v >= 0 && v <= 1)).toBe(true)
   })
 })

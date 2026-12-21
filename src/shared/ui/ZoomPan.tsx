@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type PointerEvent,
+  type ReactNode,
+} from 'react'
 import { useTranslation } from 'react-i18next'
 import { MinusIcon, PlusIcon } from '@/shared/icons'
 import { cn } from '@/shared/lib/cn'
@@ -27,7 +34,7 @@ type ZoomPanProps = {
   children: ReactNode
   className?: string
   grab?: Grab
-  // The +, - and 1× buttons. Off where the caller supplies its own controls.
+  // The +, - and reset buttons. Off where the caller supplies its own controls.
   zoomButtons?: boolean
   // Extra controls drawn over the photo, top right.
   controls?: ReactNode
@@ -49,7 +56,7 @@ export function ZoomPan({
   doubleTapZoom = true,
   maxScale = MAX_SCALE,
 }: ZoomPanProps) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const containerRef = useRef<HTMLDivElement>(null)
   const [view, setView] = useState<ZoomView>({ scale: 1, x: 0, y: 0 })
   const [gesturing, setGesturing] = useState(false)
@@ -126,6 +133,9 @@ export function ZoomPan({
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     const previous = pointers.current.get(event.pointerId)
     if (!previous) return
+    // A mouse released outside the photo still ends the drag. Only once dragging: a capture on tap
+    // would send the click to this div instead of the photo.
+    if (dragged.current) event.currentTarget.setPointerCapture(event.pointerId)
     const next = { x: event.clientX, y: event.clientY }
     pointers.current.set(event.pointerId, next)
     const { width, height, left, top } = size()
@@ -232,6 +242,9 @@ export function ZoomPan({
     )
   }
   const reset = () => setView({ scale: 1, x: 0, y: 0 })
+  const level = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 1 }).format(
+    view.scale,
+  )
 
   return (
     <div
@@ -253,7 +266,13 @@ export function ZoomPan({
           'size-full origin-top-left',
           !gesturing && 'transition-transform duration-150 ease-out motion-reduce:transition-none',
         )}
-        style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})` }}
+        // --zoom lets children keep line widths constant on screen.
+        style={
+          {
+            transform: `translate(${view.x}px, ${view.y}px) scale(${view.scale})`,
+            '--zoom': view.scale,
+          } as CSSProperties
+        }
       >
         {children}
       </div>
@@ -281,11 +300,11 @@ export function ZoomPan({
             </IconButton>
             {view.scale > MIN_SCALE ? (
               <IconButton
-                label={t('zoom.reset')}
+                label={t('zoom.reset', { level })}
                 onClick={reset}
                 className="bg-ground font-cond text-sm font-bold"
               >
-                1×
+                {level}×
               </IconButton>
             ) : null}
           </>

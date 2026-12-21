@@ -105,4 +105,31 @@ describe('useHoldMapEditor', () => {
     act(() => editor.result.current.remove(1))
     expect(editor.result.current.dirty).toBe(true)
   })
+
+  it('moves a whole hold, keeping its id and shape, as one undo step', () => {
+    const polygon = [
+      [0.1, 0.1],
+      [0.3, 0.1],
+      [0.2, 0.3],
+    ]
+    const initial = [{ key: 1, id: 9, polygon, source: WallHoldDtoSourceEnum.Detected }]
+    const moved = polygon.map(([x = 0, y = 0]) => [x + 0.5, y + 0.2])
+    const editor = renderHook(() => useHoldMapEditor(initial))
+    act(() => editor.result.current.beginEdit())
+    act(() =>
+      editor.result.current.moveHold(
+        1,
+        polygon.map(([x = 0, y = 0]) => [x + 0.2, y]),
+      ),
+    )
+    act(() => editor.result.current.moveHold(1, moved))
+    expect(editor.result.current.holds[0]).toMatchObject({
+      id: 9,
+      polygon: moved,
+      source: 'MANUAL',
+    })
+    act(() => editor.result.current.undo())
+    expect(editor.result.current.holds[0]?.polygon).toEqual(polygon)
+    expect(editor.result.current.dirty).toBe(false)
+  })
 })
