@@ -22,6 +22,8 @@ React 19 · TypeScript (strict) · Vite · React Router (data/lazy routes) · Ta
 OpenAPI-generated client (`typescript-fetch`) · Tailwind CSS v4 (no MUI) · react-i18next (ES + EN) ·
 React 19 form actions (no form library) · vite-plugin-pwa · Vitest + Testing Library ·
 ESLint + Prettier + Husky/lint-staged. Error tracking: none yet (error boundary is ready for it).
+Usage analytics: self-hosted Umami through nginx (`/stats`); count successful actions with `track()`
+(`src/shared/lib/track.ts`), never with a user id, name or email.
 Modals are overlays with local state; the open boulder lives in the URL (`?boulder=ID`).
 
 ## Non-negotiables

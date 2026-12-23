@@ -18,6 +18,8 @@ COPY . .
 # Regenerate the API client from openapi.yml from scratch (nothing generated earlier is reused)
 RUN rm -rf src/api/generated && npm run generate:api
 
+# Public value, ends up in the bundle. Empty = analytics off
+ARG VITE_UMAMI_WEBSITE_ID
 RUN npm run build
 
 # Runtime stage: static files only
