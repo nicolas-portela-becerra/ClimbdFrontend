@@ -15,7 +15,7 @@ export default function Register() {
   )
 
   if (status === 'loading') return <Spinner className="mx-auto" />
-  if (status === 'authenticated') return <Navigate to="/gyms" replace />
+  if (status === 'authenticated') return <Navigate to="/" replace />
 
   return (
     <section className="grid gap-4">

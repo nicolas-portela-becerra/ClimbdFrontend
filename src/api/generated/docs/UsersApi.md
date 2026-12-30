@@ -9,6 +9,7 @@ All URIs are relative to *http://localhost:8080*
 | [**getCurrentUser**](UsersApi.md#getcurrentuser) | **GET** /api/users/me | Get the logged-in user with their per-gym roles |
 | [**getDeactivated**](UsersApi.md#getdeactivated) | **GET** /api/users/deactivated | Get all deactivated users |
 | [**resetPassword**](UsersApi.md#resetpasswordoperation) | **POST** /api/users/reset-password | Set a new password with the emailed token |
+| [**setDefaultGym**](UsersApi.md#setdefaultgym) | **PUT** /api/users/me/default-gym | Set or remove the logged-in user\&#39;s default gym |
 
 
 
@@ -346,6 +347,79 @@ No authorization required
 |-------------|-------------|------------------|
 | **204** | Password changed |  -  |
 | **400** | Invalid password, or an invalid, expired or already used token |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## setDefaultGym
+
+> setDefaultGym(defaultGymRequest)
+
+Set or remove the logged-in user\&#39;s default gym
+
+The app opens on the walls of this gym. It is returned in user.defaultGymId.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  UsersApi,
+} from '';
+import type { SetDefaultGymRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new UsersApi(config);
+
+  const body = {
+    // DefaultGymRequest
+    defaultGymRequest: ...,
+  } satisfies SetDefaultGymRequest;
+
+  try {
+    const data = await api.setDefaultGym(body);
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+
+| Name | Type | Description  | Notes |
+|------------- | ------------- | ------------- | -------------|
+| **defaultGymRequest** | [DefaultGymRequest](DefaultGymRequest.md) |  | |
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: `application/json`
+- **Accept**: Not defined
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | Default gym saved |  -  |
+| **401** | Missing or invalid access token |  -  |
+| **404** | Gym not found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

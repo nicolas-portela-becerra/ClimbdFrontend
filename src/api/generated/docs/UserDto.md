@@ -11,6 +11,7 @@ Name | Type
 `name` | string
 `role` | string
 `gender` | [Gender](Gender.md)
+`defaultGymId` | number
 
 ## Example
 
@@ -24,6 +25,7 @@ const example = {
   "name": null,
   "role": null,
   "gender": null,
+  "defaultGymId": null,
 } satisfies UserDto
 
 console.log(example)

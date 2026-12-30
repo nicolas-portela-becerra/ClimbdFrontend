@@ -108,6 +108,17 @@ export function MoreIcon(props: IconProps) {
   )
 }
 
+export function StarIcon(props: IconProps) {
+  return (
+    <Icon strokeWidth={2} {...props}>
+      <path
+        d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"
+        strokeLinejoin="round"
+      />
+    </Icon>
+  )
+}
+
 export function MinusIcon(props: IconProps) {
   return (
     <Icon strokeWidth={2.4} {...props}>

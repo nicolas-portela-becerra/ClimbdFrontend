@@ -38,6 +38,7 @@ docs/CreateGymRequest.md
 docs/CreateHoldRequest.md
 docs/CurrentUserResponse.md
 docs/DeactivatedUsersResponse.md
+docs/DefaultGymRequest.md
 docs/EmailRequest.md
 docs/ErrorResponse.md
 docs/FontGrade.md
@@ -103,6 +104,7 @@ models/CreateGymRequest.ts
 models/CreateHoldRequest.ts
 models/CurrentUserResponse.ts
 models/DeactivatedUsersResponse.ts
+models/DefaultGymRequest.ts
 models/EmailRequest.ts
 models/ErrorResponse.ts
 models/FontGrade.ts
