@@ -2,6 +2,7 @@ import type { ParseKeys } from 'i18next'
 import { Gender } from '@api'
 import { publicAuthApi, usersApi } from '@/api/client'
 import { apiErrorKind } from '@/shared/lib/apiError'
+import { track } from '@/shared/lib/track'
 import { login, register } from './session'
 
 type AuthKey = ParseKeys<'auth'>
@@ -71,6 +72,7 @@ export async function loginAction(
 
   try {
     await login(email, password)
+    track('login')
     return { ok: true, fieldErrors: {}, values }
   } catch (error) {
     return { ok: false, fieldErrors: {}, formError: loginErrorKey(error), values }
@@ -116,6 +118,7 @@ export async function registerAction(
 
   try {
     await register(name, email, password, gender)
+    track('signup')
     return { ok: true, fieldErrors: {}, values }
   } catch (error) {
     const formError: AuthKey =

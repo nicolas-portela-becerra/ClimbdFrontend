@@ -1,3 +1,4 @@
+import { captureReactException } from '@sentry/react'
 import { Component, type ErrorInfo, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { ErrorState } from '@/shared/ui/ErrorState'
@@ -28,6 +29,7 @@ export class ErrorBoundary extends Component<{ children: ReactNode }, { failed: 
 
   override componentDidCatch(error: Error, info: ErrorInfo) {
     console.error(error, info.componentStack)
+    captureReactException(error, info)
   }
 
   override render() {

@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { CompetitionSection } from '@api'
 import { competitionsApi } from '@/api/client'
 import { qk } from '@/api/keys'
+import { track } from '@/shared/lib/track'
 
 // Register / unregister the current user. Both refresh the gym's competitions (the `registered` flag).
 export function useRegisterForCompetition(gymId: number, competitionId: number) {
@@ -13,7 +14,10 @@ export function useRegisterForCompetition(gymId: number, competitionId: number) 
         competitionId,
         competitionRegistrationRequest: { section },
       }),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: qk.competitions.active(gymId) }),
+    onSuccess: () => {
+      track('competition_registered', { gymId })
+      return queryClient.invalidateQueries({ queryKey: qk.competitions.active(gymId) })
+    },
   })
 }
 

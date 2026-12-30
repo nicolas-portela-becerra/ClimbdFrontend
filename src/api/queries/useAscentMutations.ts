@@ -2,6 +2,7 @@ import { useMutation, useQueryClient, type QueryClient } from '@tanstack/react-q
 import type { LogbookEntryDto, UpdateAscentRequest } from '@api'
 import { ascentsApi } from '@/api/client'
 import { qk } from '@/api/keys'
+import { track } from '@/shared/lib/track'
 
 // Puts a logged or edited row into the logbook, kept in the server's order: newest first, id breaks ties.
 export function upsertEntry(list: LogbookEntryDto[], entry: LogbookEntryDto): LogbookEntryDto[] {
@@ -27,7 +28,10 @@ export function useLogAscent() {
   return useMutation({
     mutationFn: ({ boulderId, request }: { boulderId: number; request: UpdateAscentRequest }) =>
       ascentsApi.logAscent({ boulderId, logAscentRequest: request }),
-    onSuccess: (entry) => patchLogbook(queryClient, (list) => upsertEntry(list, entry)),
+    onSuccess: (entry) => {
+      track('ascent_logged', { gymId: entry.gymId, grade: entry.grade })
+      patchLogbook(queryClient, (list) => upsertEntry(list, entry))
+    },
   })
 }
 
