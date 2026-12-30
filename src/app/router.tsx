@@ -1,3 +1,4 @@
+import { wrapCreateBrowserRouter } from '@sentry/react'
 import type { ComponentType } from 'react'
 import { createBrowserRouter, Navigate, Outlet, ScrollRestoration } from 'react-router-dom'
 import { RouteError } from './ErrorBoundary'
@@ -13,7 +14,8 @@ const page = (load: () => Promise<{ default: ComponentType }>) => async () => ({
   Component: (await load()).default,
 })
 
-export const router = createBrowserRouter([
+// Wrapped so transactions are named by route (`/gyms/:gymId`), not by URL.
+export const router = wrapCreateBrowserRouter(createBrowserRouter)([
   {
     // Back/forward navigation returns to the scroll position the page had.
     element: (

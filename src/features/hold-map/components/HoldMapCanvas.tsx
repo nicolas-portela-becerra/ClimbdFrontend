@@ -4,7 +4,14 @@ import { WallHoldDtoSourceEnum } from '@api'
 import { useWallImage } from '@/api/queries/useWallImage'
 import { useWallImageData, useWallImageOriginal } from '@/api/queries/useWallImageBlob'
 import { TrashIcon } from '@/shared/icons'
-import { area, pointInPolygon, toPath } from '@/shared/lib/polygon'
+import {
+  area,
+  centroid,
+  pointInPolygon,
+  toPath,
+  translate,
+  type Polygon,
+} from '@/shared/lib/polygon'
 import { BlobImage } from '@/shared/ui/BlobImage'
 import { IconButton } from '@/shared/ui/IconButton'
 import { Spinner } from '@/shared/ui/Spinner'
@@ -19,7 +26,12 @@ type Editor = ReturnType<typeof import('../useHoldMapEditor').useHoldMapEditor>
 const HIT_PX = 22
 const MAX_SCALE = 8
 
-type Drag = { key: number; index: number; started: boolean }
+// index: the corner being dragged, or null to move the whole hold, as it was (`polygon`) when grabbed at
+// `from` (photo ratios).
+type Drag = { key: number; index: number | null; from: Point; polygon: Polygon; started: boolean }
+
+// Line width that stays the same on screen at every zoom: non-scaling-stroke doesn't undo ZoomPan's CSS scale.
+const px = (width: number) => `calc(${width}px / var(--zoom))`
 
 type HoldMapCanvasProps = {
   wallImageId: number
@@ -28,8 +40,8 @@ type HoldMapCanvasProps = {
 }
 
 // The wall photo with every outline. Drawing: each tap adds a vertex; tapping the first vertex closes the
-// outline. Otherwise: tap inside an outline to select it, drag its vertices, tap an edge's midpoint handle
-// to add a vertex.
+// outline. Otherwise: tap inside an outline to select it, drag inside it to move it, drag its vertices, tap
+// an edge's midpoint handle to add a vertex.
 export function HoldMapCanvas({ wallImageId, label, editor }: HoldMapCanvasProps) {
   const { t } = useTranslation('holdMap')
   // Walls with a full-resolution photo are mapped on it (its size is in the detail); the rest, and any
@@ -129,11 +141,29 @@ export function HoldMapCanvas({ wallImageId, label, editor }: HoldMapCanvasProps
     )
   }
 
+  // Near a corner drags it; elsewhere inside the selected outline moves the hold. Only the selected hold
+  // moves, so panning a wall full of holds doesn't shift them.
   const grab = ({ x, y }: Point) => {
-    if (!selected || insideSmaller(toPhoto(x, y))) return false
+    const point = toPhoto(x, y)
+    if (!selected || !point || insideSmaller(point)) return false
     const index = nearestVertex(selected, x, y)
-    if (index < 0) return false
-    drag.current = { key: selected.key, index, started: false }
+    const inside = pointInPolygon(point, selected.polygon)
+    const c = centroid(selected.polygon)
+    // On small holds the corners' touch areas cover it all: closer to the centre than to the corner moves it.
+    const corner =
+      index >= 0 &&
+      !(
+        inside &&
+        screenDistance([c.x, c.y], x, y) < screenDistance(selected.polygon[index] ?? [], x, y)
+      )
+    if (!corner && !inside) return false
+    drag.current = {
+      key: selected.key,
+      index: corner ? index : null,
+      from: point,
+      polygon: selected.polygon,
+      started: false,
+    }
     return true
   }
 
@@ -145,7 +175,13 @@ export function HoldMapCanvas({ wallImageId, label, editor }: HoldMapCanvasProps
       current.started = true
       editor.beginEdit()
     }
-    editor.moveVertex(current.key, current.index, [clamp01(point.x), clamp01(point.y)])
+    if (current.index === null) {
+      // Measured from the grab point, so a hold stopped at the edge comes back under the finger.
+      const { from, polygon } = current
+      editor.moveHold(current.key, translate(polygon, point.x - from.x, point.y - from.y))
+    } else {
+      editor.moveVertex(current.key, current.index, [clamp01(point.x), clamp01(point.y)])
+    }
   }
 
   const handleClick = (event: MouseEvent<SVGSVGElement>) => {
@@ -211,16 +247,32 @@ export function HoldMapCanvas({ wallImageId, label, editor }: HoldMapCanvasProps
         <BlobImage blob={blob} width={width} height={height} />
         {holds.map((hold) => {
           const isSelected = hold.key === selected?.key
+          const d = toPath(hold.polygon, width, height)
+          const lineWidth = isSelected ? 2 : 1.1
           return (
-            <path
-              key={hold.key}
-              d={toPath(hold.polygon, width, height)}
-              strokeWidth={isSelected ? 2 : 1.5}
-              vectorEffect="non-scaling-stroke"
-              strokeDasharray={hold.source === WallHoldDtoSourceEnum.Detected ? '6 4' : undefined}
-              className={isSelected ? 'fill-white/10 stroke-accent' : 'fill-white/5 stroke-white'}
-              style={isSelected ? { filter: 'drop-shadow(0 0 3px var(--accent))' } : undefined}
-            />
+            <g key={hold.key} strokeLinejoin="round">
+              {/* Black edge, so the line also shows on white walls and holds. */}
+              <path
+                d={d}
+                fill="none"
+                vectorEffect="non-scaling-stroke"
+                className="stroke-black"
+                style={{ strokeWidth: px(lineWidth + 1.8) }}
+              />
+              <path
+                d={d}
+                vectorEffect="non-scaling-stroke"
+                className={isSelected ? 'fill-white/10 stroke-accent' : 'fill-white/5 stroke-white'}
+                style={{
+                  strokeWidth: px(lineWidth),
+                  strokeDasharray:
+                    hold.source === WallHoldDtoSourceEnum.Detected
+                      ? `${px(6)} ${px(4)}`
+                      : undefined,
+                  filter: isSelected ? 'drop-shadow(0 0 3px var(--accent))' : undefined,
+                }}
+              />
+            </g>
           )
         })}
         {selected
@@ -246,9 +298,9 @@ export function HoldMapCanvas({ wallImageId, label, editor }: HoldMapCanvasProps
             <path
               d={toPath(drawing, width, height).replace(/Z$/, '')}
               fill="none"
-              strokeWidth={1.5}
               vectorEffect="non-scaling-stroke"
               className="stroke-accent/70"
+              style={{ strokeWidth: px(1.5) }}
             />
             {drawing.map((p, i) => (
               <Dot
@@ -271,10 +323,10 @@ function Dot({ x, y, size, className }: { x: number; y: number; size: number; cl
   return (
     <path
       d={`M${x} ${y}h0`}
-      strokeWidth={size}
       strokeLinecap="round"
       vectorEffect="non-scaling-stroke"
       className={className}
+      style={{ strokeWidth: px(size) }}
     />
   )
 }

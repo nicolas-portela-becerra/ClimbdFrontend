@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query'
 import type { HoldDto } from '@api'
 import { bouldersApi } from '@/api/client'
 import { qk } from '@/api/keys'
+import { track } from '@/shared/lib/track'
 
 type UpdateBoulderInput = {
   boulderId: number
@@ -36,10 +37,12 @@ export function useUpdateBoulder(wallImageId: number) {
           holds,
         },
       }),
-    onSuccess: (_boulder, { boulderId }) =>
-      Promise.all([
+    onSuccess: (_boulder, { boulderId, grade }) => {
+      track('boulder_edited', { grade })
+      return Promise.all([
         queryClient.invalidateQueries({ queryKey: qk.boulders.byWall(wallImageId) }),
         queryClient.invalidateQueries({ queryKey: qk.boulders.detail(boulderId) }),
-      ]),
+      ])
+    },
   })
 }

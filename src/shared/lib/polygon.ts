@@ -59,3 +59,14 @@ export function toPath(polygon: Polygon, width: number, height: number): string 
       .join('') + 'Z'
   )
 }
+
+// Shifts the outline, stopping at the photo's edge without deforming it. Every point stays within 0..1:
+// the backend rejects a whole save over one point outside.
+export function translate(polygon: Polygon, dx: number, dy: number): Polygon {
+  const xs = polygon.map((p) => p[0] ?? 0)
+  const ys = polygon.map((p) => p[1] ?? 0)
+  const clamp01 = (v: number) => Math.min(1, Math.max(0, v))
+  const x = Math.min(Math.max(dx, -Math.min(...xs)), 1 - Math.max(...xs))
+  const y = Math.min(Math.max(dy, -Math.min(...ys)), 1 - Math.max(...ys))
+  return polygon.map(([px = 0, py = 0]) => [clamp01(px + x), clamp01(py + y)])
+}
