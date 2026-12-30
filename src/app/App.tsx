@@ -1,3 +1,4 @@
+import { captureException } from '@sentry/react'
 import { RouterProvider } from 'react-router-dom'
 import { ErrorBoundary } from './ErrorBoundary'
 import { Providers } from './providers'
@@ -7,7 +8,8 @@ export function App() {
   return (
     <ErrorBoundary>
       <Providers>
-        <RouterProvider router={router} />
+        {/* Errors inside routes end in RouteError and never reach ErrorBoundary. */}
+        <RouterProvider router={router} onError={(error) => captureException(error)} />
       </Providers>
     </ErrorBoundary>
   )

@@ -47,6 +47,11 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': 'http://localhost:8080',
+      // GlitchTip, project 2. Same as `location = /monitoring` in nginx.conf.
+      '/monitoring': {
+        target: 'http://localhost:8000',
+        rewrite: () => '/api/2/envelope/',
+      },
     },
   },
   test: {
