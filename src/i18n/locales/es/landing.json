@@ -1,0 +1,25 @@
+{
+  "title": "Los bloques de tu rocódromo, en el móvil",
+  "intro": "Climbd es una app de escalada para rocódromos. Mira cada bloque dibujado sobre la foto del muro, apunta tus tops y participa en competiciones.",
+  "register": "Crear cuenta",
+  "login": "Entrar",
+  "switchLanguage": "English",
+  "wallAlt": "Ejemplo de un bloque marcado en un muro: presas de inicio, mano, pie y top",
+  "featuresTitle": "Qué puedes hacer",
+  "features": {
+    "boulders": {
+      "title": "Ver los bloques",
+      "text": "Abre un muro, elige un bloque y verás sus presas marcadas sobre la foto: inicio, manos, pies y top."
+    },
+    "logbook": {
+      "title": "Llevar tu diario",
+      "text": "Apunta tus tops y los intentos de cada uno, y consulta tus ascensiones por grado y tus flashes."
+    },
+    "competitions": {
+      "title": "Competir",
+      "text": "Inscríbete en las competiciones de tu rocódromo, envía tus resultados y sigue la clasificación."
+    }
+  },
+  "install": "Funciona en el navegador y también puedes instalarla en el móvil.",
+  "terms": "Términos del servicio"
+}

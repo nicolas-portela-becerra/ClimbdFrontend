@@ -1,0 +1,37 @@
+{
+  "title": "Términos del servicio",
+  "updated": "Última actualización: 31 de diciembre de 2026",
+  "back": "Volver al inicio",
+  "sections": [
+    {
+      "title": "1. Qué es Climbd",
+      "text": "Climbd es una app gratuita para ver y crear bloques de rocódromos, llevar un diario de escalada y participar en competiciones. Al usarla aceptas estos términos. Si no estás de acuerdo, no la uses."
+    },
+    {
+      "title": "2. Tu cuenta",
+      "text": "Usa datos verdaderos, no compartas tu contraseña y avísanos si crees que otra persona ha entrado en tu cuenta."
+    },
+    {
+      "title": "3. Tu contenido",
+      "text": "Las fotos, los bloques y los textos que subes siguen siendo tuyos. Nos permites guardarlos y mostrarlos a otros usuarios para que la app funcione. Sube solo contenido que tengas derecho a compartir."
+    },
+    {
+      "title": "4. Uso aceptable",
+      "text": "No subas contenido ilegal, ofensivo o que invada la privacidad de otras personas. No falsees resultados de competiciones, no intentes acceder a cuentas ajenas y no interfieras con el servicio."
+    },
+    {
+      "title": "5. Tus datos",
+      "text": "Guardamos tu nombre, email, género y contraseña cifrada de forma irreversible, además de tu actividad en la app, para que esta funcione. Los demás usuarios pueden ver tu nombre en los bloques que creas y tu nombre, género y resultados en las clasificaciones. También recogemos estadísticas de uso e informes de errores sin tu nombre ni tu email. No vendemos tus datos. Puedes pedirnos acceder a ellos, corregirlos o borrarlos."
+    },
+    {
+      "title": "6. Disponibilidad y responsabilidad",
+      "text": "Climbd se ofrece tal cual, sin garantía de que esté siempre disponible o libre de errores. Podemos cambiar o cerrar el servicio, y suspender cuentas que incumplan estos términos. Nada de lo dicho aquí limita los derechos que te reconoce la ley."
+    },
+    {
+      "title": "7. Cambios en los términos",
+      "text": "Podemos actualizar estos términos. La versión vigente estará siempre en esta página, con su fecha de actualización."
+    }
+  ],
+  "contactTitle": "8. Contacto",
+  "contactText": "Para cualquier duda o petición sobre estos términos o tus datos, escríbenos a"
+}

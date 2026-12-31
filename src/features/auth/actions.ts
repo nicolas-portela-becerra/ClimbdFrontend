@@ -6,19 +6,19 @@ import { track } from '@/shared/lib/track'
 import { login, register } from './session'
 
 type AuthKey = ParseKeys<'auth'>
-type Field = 'name' | 'email' | 'confirmEmail' | 'password' | 'confirmPassword' | 'gender'
+type Field = 'name' | 'email' | 'confirmEmail' | 'password' | 'confirmPassword' | 'gender' | 'terms'
 
 export type AuthFormState = {
   ok: boolean
   fieldErrors: Partial<Record<Field, AuthKey>>
   formError?: AuthKey
-  values: { name: string; email: string; confirmEmail: string; gender: string }
+  values: { email: string }
 }
 
 export const initialAuthFormState: AuthFormState = {
   ok: false,
   fieldErrors: {},
-  values: { name: '', email: '', confirmEmail: '', gender: '' },
+  values: { email: '' },
 }
 
 const EMAIL = /^\S+@\S+\.\S+$/
@@ -65,7 +65,7 @@ export async function loginAction(
 ): Promise<AuthFormState> {
   const email = text(data, 'email').trim()
   const password = text(data, 'password')
-  const values = { name: '', email, confirmEmail: '', gender: '' }
+  const values = { email }
 
   const fieldErrors = validateCredentials({ email, password }, false)
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors, values }
@@ -104,15 +104,16 @@ export async function registerAction(
   const confirmEmail = text(data, 'confirmEmail').trim()
   const password = text(data, 'password')
   const confirmPassword = text(data, 'confirmPassword')
-  const rawGender = text(data, 'gender')
-  const values = { name, email, confirmEmail, gender: rawGender }
-  const gender = toGender(rawGender)
+  const gender = toGender(text(data, 'gender'))
+  const terms = data.has('terms')
+  const values = { email }
 
   const firstErrors = validateCredentials({ name, email, password }, true)
   const fieldErrors = {
     ...firstErrors,
     ...validateConfirmations({ email, confirmEmail, password, confirmPassword }, firstErrors),
     ...(gender ? {} : { gender: 'errors.genderRequired' as const }),
+    ...(terms ? {} : { terms: 'errors.termsRequired' as const }),
   }
   if (Object.keys(fieldErrors).length > 0 || !gender) return { ok: false, fieldErrors, values }
 
@@ -140,7 +141,7 @@ export async function forgotPasswordAction(
   data: FormData,
 ): Promise<AuthFormState> {
   const email = text(data, 'email').trim()
-  const values = { ...initialAuthFormState.values, email }
+  const values = { email }
 
   const { email: emailError } = validateCredentials({ email, password: '' }, false)
   if (emailError) return { ok: false, fieldErrors: { email: emailError }, values }
