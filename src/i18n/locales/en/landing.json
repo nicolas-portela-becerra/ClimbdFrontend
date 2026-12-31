@@ -1,0 +1,25 @@
+{
+  "title": "Your gym's boulders, on your phone",
+  "intro": "Climbd is an app for climbing gyms. See every boulder drawn on the wall photo, log your tops and take part in competitions.",
+  "register": "Create account",
+  "login": "Log in",
+  "switchLanguage": "Español",
+  "wallAlt": "Example of a boulder marked on a wall: start, hand, foot and top holds",
+  "featuresTitle": "What you can do",
+  "features": {
+    "boulders": {
+      "title": "See the boulders",
+      "text": "Open a wall, pick a boulder and see its holds marked on the photo: start, hands, feet and top."
+    },
+    "logbook": {
+      "title": "Keep a logbook",
+      "text": "Log your tops and how many attempts each one took, and look back at your ascents by grade and your flashes."
+    },
+    "competitions": {
+      "title": "Compete",
+      "text": "Sign up for your gym's competitions, send your results and follow the ranking."
+    }
+  },
+  "install": "It works in the browser, and you can also install it on your phone.",
+  "terms": "Terms of service"
+}

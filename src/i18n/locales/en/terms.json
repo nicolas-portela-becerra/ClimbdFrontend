@@ -1,0 +1,37 @@
+{
+  "title": "Terms of service",
+  "updated": "Last updated: 31 December 2026",
+  "back": "Back to home",
+  "sections": [
+    {
+      "title": "1. What Climbd is",
+      "text": "Climbd is a free app to view and set climbing gym boulders, keep a logbook and take part in competitions. By using it you accept these terms. If you don't agree with them, don't use it."
+    },
+    {
+      "title": "2. Your account",
+      "text": "Use truthful information, don't share your password, and tell us if you think someone else has accessed your account."
+    },
+    {
+      "title": "3. Your content",
+      "text": "The photos, boulders and texts you upload are still yours. You allow us to store them and show them to other users so the app can work. Only upload content you have the right to share."
+    },
+    {
+      "title": "4. Acceptable use",
+      "text": "Don't upload content that is illegal, offensive or invades other people's privacy. Don't fake competition results, try to access other people's accounts or interfere with the service."
+    },
+    {
+      "title": "5. Your data",
+      "text": "We store your name, email, gender and an irreversibly hashed password, plus your activity in the app, to make it work. Other users can see your name on the boulders you create, and your name, gender and results in rankings. We also collect usage statistics and error reports without your name or email. We don't sell your data. You can ask us to access, correct or delete it."
+    },
+    {
+      "title": "6. Availability and liability",
+      "text": "Climbd is provided as is, with no guarantee that it will always be available or free of errors. We may change or close the service, and suspend accounts that break these terms. Nothing here limits the rights the law gives you."
+    },
+    {
+      "title": "7. Changes to these terms",
+      "text": "We may update these terms. The current version will always be on this page, with the date it was updated."
+    }
+  ],
+  "contactTitle": "8. Contact",
+  "contactText": "For any question or request about these terms or your data, contact us at"
+}

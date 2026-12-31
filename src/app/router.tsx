@@ -5,7 +5,6 @@ import { RouteError } from './ErrorBoundary'
 import { UserDtoRoleEnum } from '@api'
 import { RequireAuth } from './guards/RequireAuth'
 import { RequireRole } from './guards/RequireRole'
-import { HomeRedirect } from './HomeRedirect'
 import { AppLayout } from './layouts/AppLayout'
 import { AuthLayout } from './layouts/AuthLayout'
 import { Spinner } from '@/shared/ui/Spinner'
@@ -32,6 +31,8 @@ export const router = wrapCreateBrowserRouter(createBrowserRouter)([
       </div>
     ),
     children: [
+      { path: '/', lazy: page(() => import('@/routes/home')) },
+      { path: '/terms', lazy: page(() => import('@/routes/terms')) },
       {
         element: <AuthLayout />,
         children: [
@@ -46,7 +47,6 @@ export const router = wrapCreateBrowserRouter(createBrowserRouter)([
       {
         element: <RequireAuth />,
         children: [
-          { path: '/', element: <HomeRedirect /> },
           {
             element: <AppLayout />,
             children: [
