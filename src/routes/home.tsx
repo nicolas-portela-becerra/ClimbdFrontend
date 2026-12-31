@@ -1,13 +1,12 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, Navigate } from 'react-router-dom'
+import showcase from '@/assets/showcase.webp'
 import { useAuth } from '@/features/auth/useAuth'
 import { defaultGymPath } from '@/features/gyms/defaultGymPath'
 import { LANGUAGE_KEY, setLanguage } from '@/i18n'
 import { cn } from '@/shared/lib/cn'
 import { storage } from '@/shared/lib/storage'
-import { GradeTape } from '@/shared/ui/GradeTape'
-import { HoldRing } from '@/shared/ui/HoldRing'
 import { Spinner } from '@/shared/ui/Spinner'
 
 export default function Home() {
@@ -77,7 +76,13 @@ function Landing() {
               </Link>
             </div>
           </div>
-          <ExampleWall label={t('wallAlt')} />
+          <img
+            src={showcase}
+            alt={t('wallAlt')}
+            width={387}
+            height={844}
+            className="mx-auto border-2 border-ink"
+          />
         </section>
 
         <section className="grid gap-6">
@@ -106,48 +111,6 @@ function Landing() {
           {t('terms')}
         </Link>
       </footer>
-    </div>
-  )
-}
-
-// Holds of the drawn example. Those with a role belong to the boulder; the rest are other holds of the wall.
-const HOLDS: { x: number; y: number; r: number; role?: number }[] = [
-  { x: 120, y: 330, r: 20, role: 0 },
-  { x: 178, y: 318, r: 18, role: 0 },
-  { x: 232, y: 244, r: 22, role: 1 },
-  { x: 156, y: 186, r: 19, role: 1 },
-  { x: 244, y: 128, r: 21, role: 1 },
-  { x: 206, y: 52, r: 25, role: 3 },
-  { x: 96, y: 408, r: 12, role: 2 },
-  { x: 214, y: 396, r: 13, role: 2 },
-  { x: 60, y: 252, r: 17 },
-  { x: 70, y: 96, r: 21 },
-  { x: 326, y: 80, r: 16 },
-  { x: 338, y: 206, r: 22 },
-  { x: 316, y: 330, r: 18 },
-]
-
-function ExampleWall({ label }: { label: string }) {
-  return (
-    <div className="relative border-2 border-ink bg-surface">
-      <svg viewBox="0 0 400 460" role="img" aria-label={label} className="block w-full">
-        {HOLDS.map(({ x, y, r, role }) => (
-          <g key={`${x}-${y}`}>
-            <ellipse
-              cx={x}
-              cy={y}
-              rx={r}
-              ry={r * 0.72}
-              transform={`rotate(${(x + y) % 60} ${x} ${y})`}
-              className={role === undefined ? 'fill-muted opacity-30' : 'fill-muted'}
-            />
-            {role === undefined ? null : <HoldRing cx={x} cy={y} r={r * 1.35} role={role} />}
-          </g>
-        ))}
-      </svg>
-      <div aria-hidden className="absolute right-4 bottom-4">
-        <GradeTape grade="6B" />
-      </div>
     </div>
   )
 }
