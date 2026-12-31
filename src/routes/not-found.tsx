@@ -9,7 +9,7 @@ export default function NotFound() {
     <ErrorState
       title={t('error.notFoundTitle')}
       message={t('error.notFoundMessage')}
-      action={{ label: t('error.goHome'), onClick: () => void navigate('/gyms') }}
+      action={{ label: t('error.goHome'), onClick: () => void navigate('/') }}
     />
   )
 }

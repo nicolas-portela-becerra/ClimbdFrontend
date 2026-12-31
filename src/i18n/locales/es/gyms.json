@@ -20,6 +20,11 @@
     "title": "Muros de {{name}}",
     "back": "Volver a rocódromos"
   },
+  "favourite": {
+    "label": "Rocódromo favorito",
+    "saved": "La app se abrirá ahora en este rocódromo",
+    "failed": "No se pudo guardar tu rocódromo favorito. Inténtalo de nuevo"
+  },
   "notFound": {
     "title": "Rocódromo no encontrado",
     "message": "Este rocódromo no existe."

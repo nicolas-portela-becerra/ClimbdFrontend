@@ -1,17 +1,22 @@
 import type { ReactNode } from 'react'
-import { NavLink } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { cn } from '@/shared/lib/cn'
 
 export type TabItem = {
   label: string
   icon: ReactNode
   to?: string
+  // Path of the tab's section, when `to` is only one of its pages. The tab is active anywhere under it.
+  section?: string
 }
 
 const itemClass =
   'grid justify-items-center gap-0.5 py-2 font-cond text-xs font-bold tracking-wide uppercase'
 
 export function TabBar({ items, label }: { items: TabItem[]; label: string }) {
+  const { pathname } = useLocation()
+  const isActive = (section: string) => `${pathname}/`.startsWith(`${section}/`)
+
   return (
     <nav
       aria-label={label}
@@ -19,14 +24,15 @@ export function TabBar({ items, label }: { items: TabItem[]; label: string }) {
     >
       {items.map((item) =>
         item.to ? (
-          <NavLink
+          <Link
             key={item.label}
             to={item.to}
-            className={({ isActive }) => cn(itemClass, isActive ? 'text-ink' : 'text-muted')}
+            aria-current={isActive(item.section ?? item.to) ? 'page' : undefined}
+            className={cn(itemClass, 'text-muted aria-[current=page]:text-ink')}
           >
             {item.icon}
             {item.label}
-          </NavLink>
+          </Link>
         ) : (
           <span
             key={item.label}

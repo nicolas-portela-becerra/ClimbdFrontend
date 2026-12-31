@@ -18,7 +18,7 @@ describe('safeNext', () => {
     'https://evil.com/gyms',
     'javascript:alert(1)',
     '/login?next=/gyms',
-  ])('falls back to /gyms for %j', (next) => {
-    expect(safeNext(next, ORIGIN)).toBe('/gyms')
+  ])('falls back to / for %j', (next) => {
+    expect(safeNext(next, ORIGIN)).toBe('/')
   })
 })

@@ -27,6 +27,7 @@ export * from './CreateGymRequest';
 export * from './CreateHoldRequest';
 export * from './CurrentUserResponse';
 export * from './DeactivatedUsersResponse';
+export * from './DefaultGymRequest';
 export * from './EmailRequest';
 export * from './ErrorResponse';
 export * from './FontGrade';

@@ -28,7 +28,11 @@ export function ChangeGymButton({ gymId, isAdmin, onStaffChanged }: ChangeGymBut
 
   const confirmDelete = () =>
     remove.mutate(gymId, {
-      onSuccess: () => void navigate('/gyms'),
+      onSuccess: () => {
+        // The session may still have this gym as the default one.
+        onStaffChanged()
+        void navigate('/gyms')
+      },
       onError: (error) => {
         setDeleting(false)
         showError(apiErrorKind(error) === 'forbidden' ? t('delete.forbidden') : t('delete.failed'))

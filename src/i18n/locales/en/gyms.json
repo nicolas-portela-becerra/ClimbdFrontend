@@ -20,6 +20,11 @@
     "title": "Walls of {{name}}",
     "back": "Back to gyms"
   },
+  "favourite": {
+    "label": "Favourite gym",
+    "saved": "The app will now open on this gym",
+    "failed": "Couldn't save your favourite gym. Try again"
+  },
   "notFound": {
     "title": "Gym not found",
     "message": "This gym doesn't exist."

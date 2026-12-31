@@ -99,7 +99,8 @@ subscribeSession(({ user, gymRoles }) => {
 })
 
 // Fetches the user and their per-gym roles from the server, without touching the tokens. Used after a
-// role change (adding/removing staff) so the controls update without waiting for the next refresh.
+// role change (adding/removing staff) or a new default gym, so the UI updates without waiting for the
+// next refresh.
 export async function refreshRoles(): Promise<void> {
   try {
     const { user, gymRoles } = await usersApi.getCurrentUser()

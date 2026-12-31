@@ -3,6 +3,7 @@ import { Outlet } from 'react-router-dom'
 import { UserDtoRoleEnum } from '@api'
 import { useAuth } from '@/features/auth/useAuth'
 import { PendingResultsSync } from '@/features/competitions/components/PendingResultsSync'
+import { defaultGymPath } from '@/features/gyms/defaultGymPath'
 import { LockIcon, LogbookIcon, MeIcon, WallsIcon } from '@/shared/icons'
 import { TabBar, type TabItem } from '@/shared/ui/TabBar'
 
@@ -10,7 +11,12 @@ export function AppLayout() {
   const { t } = useTranslation()
   const { user } = useAuth()
   const items: TabItem[] = [
-    { label: t('nav.walls'), icon: <WallsIcon className="size-6" />, to: '/gyms' },
+    {
+      label: t('nav.walls'),
+      icon: <WallsIcon className="size-6" />,
+      to: defaultGymPath(user),
+      section: '/gyms',
+    },
     { label: t('nav.logbook'), icon: <LogbookIcon className="size-6" />, to: '/logbook' },
     { label: t('nav.me'), icon: <MeIcon className="size-6" />, to: '/me' },
   ]

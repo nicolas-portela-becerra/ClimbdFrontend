@@ -47,6 +47,10 @@ export interface UserDto {
      * Empty for accounts created before gender was required
      */
     gender?: Gender;
+    /**
+     * Gym whose walls the app opens on. Null when the user has not chosen one
+     */
+    defaultGymId?: number;
 }
 
 
@@ -82,6 +86,7 @@ export function UserDtoFromJSONTyped(json: any, ignoreDiscriminator: boolean): U
         'name': json['name'] == null ? undefined : json['name'],
         'role': json['role'] == null ? undefined : json['role'],
         'gender': json['gender'] == null ? undefined : GenderFromJSON(json['gender']),
+        'defaultGymId': json['defaultGymId'] == null ? undefined : json['defaultGymId'],
     };
 }
 
@@ -101,6 +106,7 @@ export function UserDtoToJSONTyped(value?: UserDto | null, ignoreDiscriminator: 
         'name': value['name'],
         'role': value['role'],
         'gender': GenderToJSON(value['gender']),
+        'defaultGymId': value['defaultGymId'],
     };
 }
 
