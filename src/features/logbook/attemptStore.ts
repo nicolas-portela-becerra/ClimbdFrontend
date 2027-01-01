@@ -27,3 +27,8 @@ export function setAttempts(userId: number, boulderId: number, attempts: number)
   if (Object.keys(all).length > 0) storage.set(keyOf(userId), JSON.stringify(all))
   else storage.remove(keyOf(userId))
 }
+
+// On account deletion.
+export function forgetAttempts(userId: number): void {
+  storage.remove(keyOf(userId))
+}

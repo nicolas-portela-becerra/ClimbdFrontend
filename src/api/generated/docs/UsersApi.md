@@ -5,6 +5,7 @@ All URIs are relative to *http://localhost:8080*
 | Method | HTTP request | Description |
 |------------- | ------------- | -------------|
 | [**activateUsers**](UsersApi.md#activateusers) | **POST** /api/users/activate-users | Activate users by their IDs |
+| [**deleteCurrentUser**](UsersApi.md#deletecurrentuser) | **DELETE** /api/users/me | Delete the logged-in user\&#39;s account |
 | [**forgotPassword**](UsersApi.md#forgotpassword) | **POST** /api/users/forgot-password | Request a password reset email |
 | [**getCurrentUser**](UsersApi.md#getcurrentuser) | **GET** /api/users/me | Get the logged-in user with their per-gym roles |
 | [**getDeactivated**](UsersApi.md#getdeactivated) | **GET** /api/users/deactivated | Get all deactivated users |
@@ -82,6 +83,70 @@ example().catch(console.error);
 | **401** | Missing or invalid access token |  -  |
 | **403** | Forbidden - admin only |  -  |
 | **500** | Internal server error |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
+
+
+## deleteCurrentUser
+
+> deleteCurrentUser()
+
+Delete the logged-in user\&#39;s account
+
+Permanent. Deletes the user, their logbook, competition registrations and results, and gym roles, and logs them out of every device. The boulders they created stay, under the \&quot;Deleted user\&quot; placeholder, and the stored rankings of finished competitions are kept.
+
+### Example
+
+```ts
+import {
+  Configuration,
+  UsersApi,
+} from '';
+import type { DeleteCurrentUserRequest } from '';
+
+async function example() {
+  console.log("🚀 Testing  SDK...");
+  const config = new Configuration({ 
+    // Configure HTTP bearer authorization: bearerAuth
+    accessToken: "YOUR BEARER TOKEN",
+  });
+  const api = new UsersApi(config);
+
+  try {
+    const data = await api.deleteCurrentUser();
+    console.log(data);
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+// Run the test
+example().catch(console.error);
+```
+
+### Parameters
+
+This endpoint does not need any parameter.
+
+### Return type
+
+`void` (Empty response body)
+
+### Authorization
+
+[bearerAuth](../README.md#bearerAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: `application/json`
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **204** | Account deleted |  -  |
+| **401** | Missing or invalid access token |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#api-endpoints) [[Back to Model list]](../README.md#models) [[Back to README]](../README.md)
 

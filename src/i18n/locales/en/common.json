@@ -27,7 +27,14 @@
     "close": "Close"
   },
   "profile": {
-    "logout": "Log out"
+    "logout": "Log out",
+    "delete": "Delete account",
+    "deleteTitle": "Delete your account?",
+    "deleteMessage": "Your profile, logbook and registrations will be deleted forever. The boulders you created stay, without your name, and the rankings of finished competitions keep your name and results.",
+    "deleteCancel": "Cancel",
+    "deleteConfirm": "Delete",
+    "deleted": "Account deleted.",
+    "deleteFailed": "The account couldn't be deleted. Try again."
   },
   "zoom": {
     "in": "Zoom in",
