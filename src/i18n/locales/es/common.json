@@ -27,7 +27,14 @@
     "close": "Cerrar"
   },
   "profile": {
-    "logout": "Cerrar sesión"
+    "logout": "Cerrar sesión",
+    "delete": "Eliminar cuenta",
+    "deleteTitle": "¿Eliminar tu cuenta?",
+    "deleteMessage": "Se borrarán para siempre tu perfil, tu diario y tus inscripciones. Los bloques que has creado se quedan, sin tu nombre, y las clasificaciones de competiciones terminadas conservan tu nombre y tus resultados.",
+    "deleteCancel": "Cancelar",
+    "deleteConfirm": "Eliminar",
+    "deleted": "Cuenta eliminada.",
+    "deleteFailed": "No se ha podido eliminar la cuenta. Inténtalo de nuevo."
   },
   "zoom": {
     "in": "Acercar",

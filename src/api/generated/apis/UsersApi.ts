@@ -138,6 +138,52 @@ export class UsersApi extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for deleteCurrentUser without sending the request
+     */
+    async deleteCurrentUserRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/users/me`;
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Permanent. Deletes the user, their logbook, competition registrations and results, and gym roles, and logs them out of every device. The boulders they created stay, under the \"Deleted user\" placeholder, and the stored rankings of finished competitions are kept.
+     * Delete the logged-in user\'s account
+     */
+    async deleteCurrentUserRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deleteCurrentUserRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Permanent. Deletes the user, their logbook, competition registrations and results, and gym roles, and logs them out of every device. The boulders they created stay, under the \"Deleted user\" placeholder, and the stored rankings of finished competitions are kept.
+     * Delete the logged-in user\'s account
+     */
+    async deleteCurrentUser(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.deleteCurrentUserRaw(initOverrides);
+    }
+
+    /**
      * Creates request options for forgotPassword without sending the request
      */
     async forgotPasswordRequestOpts(requestParameters: ForgotPasswordRequest): Promise<runtime.RequestOpts> {
