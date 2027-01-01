@@ -30,7 +30,7 @@ export function AppLayout() {
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col">
-      <main className="flex-1">
+      <main className="relative flex-1">
         <Outlet />
       </main>
       <TabBar items={items} label={t('nav.label')} />
