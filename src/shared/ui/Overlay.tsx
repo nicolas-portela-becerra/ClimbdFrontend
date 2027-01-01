@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom'
 import { usePrefersReducedMotion } from '@/shared/hooks/usePrefersReducedMotion'
 import { cn } from '@/shared/lib/cn'
 
-// Open overlays; the page stays inert until the last one closes (they can nest).
+// Open overlays; the page stays inert and can't scroll until the last one closes (they can nest).
 let openOverlays = 0
 
 // Must outlast the longest exit animation of the content.
@@ -17,8 +17,8 @@ type OverlayProps = {
   children: ReactNode
 }
 
-// Full-screen layer above the page (portal). The page behind becomes inert, and the layer stays
-// mounted for EXIT_MS after `open` turns false so the content can animate out.
+// Full-screen layer above the page (portal). The page behind becomes inert and stops scrolling, and
+// the layer stays mounted for EXIT_MS after `open` turns false so the content can animate out.
 export function Overlay({ open, label, className, children }: OverlayProps) {
   const [mounted, setMounted] = useState(open)
   const reducedMotion = usePrefersReducedMotion()
@@ -36,9 +36,13 @@ export function Overlay({ open, label, className, children }: OverlayProps) {
     const root = document.getElementById('root')
     openOverlays += 1
     root?.setAttribute('inert', '')
+    // inert doesn't stop the wheel or a swipe from scrolling the document behind the layer.
+    document.documentElement.style.overflow = 'hidden'
     return () => {
       openOverlays -= 1
-      if (openOverlays === 0) root?.removeAttribute('inert')
+      if (openOverlays > 0) return
+      root?.removeAttribute('inert')
+      document.documentElement.style.overflow = ''
     }
   }, [mounted])
 

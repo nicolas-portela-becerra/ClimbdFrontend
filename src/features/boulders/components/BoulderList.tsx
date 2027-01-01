@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { BoulderResponseDto } from '@api'
 import { useBouldersByWall } from '@/api/queries/useBouldersByWall'
-import { cn } from '@/shared/lib/cn'
 import { Button } from '@/shared/ui/Button'
 import { ErrorState } from '@/shared/ui/ErrorState'
 import { Spinner } from '@/shared/ui/Spinner'
@@ -16,7 +15,6 @@ type BoulderListProps = {
   onSelect?: () => void
   // Controls shown at the right of each row (e.g. a menu).
   renderActions?: (boulder: BoulderResponseDto) => ReactNode
-  className?: string
 }
 
 export function BoulderList({
@@ -26,7 +24,6 @@ export function BoulderList({
   linkState,
   onSelect,
   renderActions,
-  className,
 }: BoulderListProps) {
   const { t } = useTranslation(['boulders', 'common'])
   const query = useBouldersByWall(wallImageId)
@@ -56,7 +53,7 @@ export function BoulderList({
   }
 
   return (
-    <section className={cn('px-5 pt-2 pb-6', className)}>
+    <section className="px-5 pt-2 pb-6">
       <ul aria-label={t('list.label')}>
         {boulders.map((boulder) => (
           <BoulderRow
