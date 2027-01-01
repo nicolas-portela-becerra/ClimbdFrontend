@@ -83,6 +83,12 @@ export function forgetSentEntries(userId: number): void {
   }
 }
 
+// On account deletion: drops everything, also the pending ones, as there is no next login to send them.
+export function forgetEntries(userId: number): void {
+  for (const entry of listEntries(userId))
+    updateEntry(userId, entry.competition.id, () => undefined)
+}
+
 function subscribe(listener: () => void) {
   listeners.add(listener)
   // Another tab changed the data.

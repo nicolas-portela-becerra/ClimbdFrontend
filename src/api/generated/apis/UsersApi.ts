@@ -29,6 +29,11 @@ import {
     DeactivatedUsersResponseToJSON,
 } from '../models/DeactivatedUsersResponse';
 import {
+    type DefaultGymRequest,
+    DefaultGymRequestFromJSON,
+    DefaultGymRequestToJSON,
+} from '../models/DefaultGymRequest';
+import {
     type EmailRequest,
     EmailRequestFromJSON,
     EmailRequestToJSON,
@@ -63,6 +68,13 @@ export interface ResetPasswordOperationRequest {
      * 
      */
     resetPasswordRequest: ResetPasswordRequest;
+}
+
+export interface SetDefaultGymRequest {
+    /**
+     * 
+     */
+    defaultGymRequest: DefaultGymRequest;
 }
 
 /**
@@ -123,6 +135,52 @@ export class UsersApi extends runtime.BaseAPI {
     async activateUsers(requestParameters: ActivateUsersRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ActivateUsers200Response> {
         const response = await this.activateUsersRaw(requestParameters, initOverrides);
         return await response.value();
+    }
+
+    /**
+     * Creates request options for deleteCurrentUser without sending the request
+     */
+    async deleteCurrentUserRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/users/me`;
+
+        return {
+            path: urlPath,
+            method: 'DELETE',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Permanent. Deletes the user, their logbook, competition registrations and results, and gym roles, and logs them out of every device. The boulders they created stay, under the \"Deleted user\" placeholder, and the stored rankings of finished competitions are kept.
+     * Delete the logged-in user\'s account
+     */
+    async deleteCurrentUserRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.deleteCurrentUserRequestOpts();
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Permanent. Deletes the user, their logbook, competition registrations and results, and gym roles, and logs them out of every device. The boulders they created stay, under the \"Deleted user\" placeholder, and the stored rankings of finished competitions are kept.
+     * Delete the logged-in user\'s account
+     */
+    async deleteCurrentUser(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.deleteCurrentUserRaw(initOverrides);
     }
 
     /**
@@ -311,6 +369,62 @@ export class UsersApi extends runtime.BaseAPI {
      */
     async resetPassword(requestParameters: ResetPasswordOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
         await this.resetPasswordRaw(requestParameters, initOverrides);
+    }
+
+    /**
+     * Creates request options for setDefaultGym without sending the request
+     */
+    async setDefaultGymRequestOpts(requestParameters: SetDefaultGymRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['defaultGymRequest'] == null) {
+            throw new runtime.RequiredError(
+                'defaultGymRequest',
+                'Required parameter "defaultGymRequest" was null or undefined when calling setDefaultGym().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+        if (this.configuration && this.configuration.accessToken) {
+            const token = this.configuration.accessToken;
+            const tokenString = await token("bearerAuth", []);
+
+            if (tokenString) {
+                headerParameters["Authorization"] = `Bearer ${tokenString}`;
+            }
+        }
+
+        let urlPath = `/api/users/me/default-gym`;
+
+        return {
+            path: urlPath,
+            method: 'PUT',
+            headers: headerParameters,
+            query: queryParameters,
+            body: DefaultGymRequestToJSON(requestParameters['defaultGymRequest']),
+        };
+    }
+
+    /**
+     * The app opens on the walls of this gym. It is returned in user.defaultGymId.
+     * Set or remove the logged-in user\'s default gym
+     */
+    async setDefaultGymRaw(requestParameters: SetDefaultGymRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.setDefaultGymRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * The app opens on the walls of this gym. It is returned in user.defaultGymId.
+     * Set or remove the logged-in user\'s default gym
+     */
+    async setDefaultGym(requestParameters: SetDefaultGymRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.setDefaultGymRaw(requestParameters, initOverrides);
     }
 
 }

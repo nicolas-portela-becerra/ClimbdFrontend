@@ -12,6 +12,7 @@ import { AscentControls } from '@/features/logbook/components/AscentControls'
 import { WallHeader } from '@/features/walls/components/WallHeader'
 import { PlusIcon } from '@/shared/icons'
 import { DropdownMenu, type MenuItem } from '@/shared/ui/DropdownMenu'
+import { IconButton } from '@/shared/ui/IconButton'
 
 // The selected boulder lives in the URL (?boulder=ID) so back, refresh and shared links work.
 const getHref = (boulder: BoulderResponseDto) => `?boulder=${boulder.id}`
@@ -45,63 +46,67 @@ export default function WallBoulders() {
   items.push({ label: t('editor:title'), onSelect: () => setCreating(true) })
 
   return (
-    <WallHeader
-      gymId={Number(gymId)}
-      wallId={Number(wallId)}
-      name={name}
-      action={
-        user?.id !== undefined ? (
-          <DropdownMenu label={t('walls:menu.label')} items={items} buttonClassName="bg-ground" />
-        ) : null
-      }
-    >
-      <BoulderList
-        wallImageId={Number(wallId)}
-        getHref={getHref}
-        linkState={location.state}
-        // Every user can create boulders; the ⋮ menu stays visible to all and the backend decides who
-        // may edit or delete (staff of the gym, or the boulder's own creator).
-        renderActions={(boulder) =>
+    // Exactly the space above the tab bar: the photo stays put and only the list scrolls.
+    <div className="absolute inset-0 flex flex-col">
+      <WallHeader
+        gymId={Number(gymId)}
+        wallId={Number(wallId)}
+        name={name}
+        action={
           user?.id !== undefined ? (
-            <BoulderMenu boulder={boulder} wallImageId={Number(wallId)} />
+            <div className="flex items-center gap-1">
+              <IconButton
+                label={t('editor:open')}
+                onClick={() => setCreating(true)}
+                className="border-2 border-accent bg-accent text-on-accent"
+              >
+                <PlusIcon className="size-6" />
+              </IconButton>
+              <DropdownMenu
+                label={t('walls:menu.label')}
+                items={items}
+                buttonClassName="bg-ground"
+              />
+            </div>
           ) : null
         }
-        className="border-t-2 border-ink"
-      />
-      <BoulderViewer
-        wallImageId={Number(wallId)}
-        boulderId={boulderId}
-        onClose={closeBoulder}
-        getHref={getHref}
-        linkState={location.state}
-        controls={
-          user?.id !== undefined && boulderId !== undefined ? (
-            // A new key per boulder: the counter starts from that boulder's saved attempts.
-            <AscentControls key={boulderId} userId={user.id} boulderId={boulderId} />
-          ) : null
-        }
-      />
-      {user?.id !== undefined ? (
-        <>
-          {/* Same column as the app (max-w-xl, centred), just above the tab bar (~72px, plus a gap). */}
-          <div className="pointer-events-none fixed inset-x-0 bottom-[calc(6rem+env(safe-area-inset-bottom))] z-20 mx-auto flex max-w-xl justify-end px-4">
-            <button
-              type="button"
-              aria-label={t('editor:open')}
-              onClick={() => setCreating(true)}
-              className="pointer-events-auto grid size-12 place-items-center border-2 border-accent bg-accent text-on-accent active:scale-95 motion-reduce:active:scale-100"
-            >
-              <PlusIcon className="size-6" />
-            </button>
-          </div>
+      >
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain border-t-2 border-ink">
+          <BoulderList
+            wallImageId={Number(wallId)}
+            getHref={getHref}
+            linkState={location.state}
+            // Every user can create boulders; the ⋮ menu stays visible to all and the backend decides who
+            // may edit or delete (staff of the gym, or the boulder's own creator).
+            renderActions={(boulder) =>
+              user?.id !== undefined ? (
+                <BoulderMenu boulder={boulder} wallImageId={Number(wallId)} />
+              ) : null
+            }
+          />
+        </div>
+        <BoulderViewer
+          wallImageId={Number(wallId)}
+          boulderId={boulderId}
+          onClose={closeBoulder}
+          getHref={getHref}
+          linkState={location.state}
+          controls={
+            user?.id !== undefined && boulderId !== undefined ? (
+              // A new key per boulder: the counter starts from that boulder's saved attempts.
+              <AscentControls key={boulderId} userId={user.id} boulderId={boulderId} />
+            ) : null
+          }
+        />
+        {user?.id !== undefined ? (
           <CreateBoulderModal
             open={creating}
             onClose={() => setCreating(false)}
             gymId={Number(gymId)}
             wallImageId={Number(wallId)}
           />
-        </>
-      ) : null}
-    </WallHeader>
+        ) : null}
+      </WallHeader>
+    </div>
   )
 }

@@ -17,8 +17,14 @@ It is the client of [ClimbdBackend](https://github.com/nicolas-portela-becerra/C
 - Protected routes
 - Admin screen to activate new users
 - Per-gym roles (owner and setter) with role-gated controls
+- Terms of service, accepted when signing up
 - Google OAuth authentication **(TODO)**
 - Apple OAuth authentication **(TODO)**
+
+### Public pages
+
+- Landing page for logged-out visitors, with search and link-preview tags and a sitemap
+- Terms of service
 
 ### Gyms & Walls
 

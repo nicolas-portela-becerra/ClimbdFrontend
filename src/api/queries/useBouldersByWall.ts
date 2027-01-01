@@ -4,7 +4,7 @@ import { qk } from '@/api/keys'
 
 export const BOULDERS_PAGE_SIZE = 20
 
-// Kept longer than the default 5 min so going back to a long list finds every loaded page (scroll restore).
+// Kept longer than the default 5 min so going back to a long list finds every loaded page.
 const BOULDERS_LIST_GC_MS = 30 * 60_000
 
 export function useBouldersByWall(wallImageId: number) {

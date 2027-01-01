@@ -7,6 +7,7 @@ import { useAuth } from '@/features/auth/useAuth'
 import { CompetitionRows } from '@/features/competitions/components/CompetitionRows'
 import { NewCompetitionModal } from '@/features/competitions/components/NewCompetitionModal'
 import { ChangeGymButton } from '@/features/gyms/components/ChangeGymButton'
+import { DefaultGymButton } from '@/features/gyms/components/DefaultGymButton'
 import { GymWallsHeader } from '@/features/gyms/components/GymWallsHeader'
 import { setLastGym } from '@/features/gyms/lastGym'
 import { UploadWallModal } from '@/features/walls/components/UploadWallModal'
@@ -62,12 +63,15 @@ export default function GymWalls() {
       gymId={id}
       name={name}
       action={
-        createMenu || manageMenu ? (
-          <div className="flex items-center gap-1">
-            {createMenu}
-            {manageMenu}
-          </div>
-        ) : null
+        <div className="flex items-center gap-1">
+          <DefaultGymButton
+            gymId={id}
+            isDefault={user?.defaultGymId === id}
+            onChanged={() => void refreshRoles()}
+          />
+          {createMenu}
+          {manageMenu}
+        </div>
       }
     >
       {user?.id !== undefined ? <CompetitionRows gymId={id} userId={user.id} /> : null}

@@ -20,7 +20,7 @@ export function WallHero({ gymId, wallId, name, action }: WallHeroProps) {
   const image = useWallImageData(wallId)
 
   return (
-    <div className="relative h-100 bg-neutral-800">
+    <div className="relative h-100 max-h-[45dvh] bg-neutral-800">
       <AuthImage blob={image.data?.blob} alt="" className="object-[50%_45%]" />
       <span
         aria-hidden="true"

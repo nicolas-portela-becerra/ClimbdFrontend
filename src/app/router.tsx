@@ -1,6 +1,6 @@
 import { wrapCreateBrowserRouter } from '@sentry/react'
 import type { ComponentType } from 'react'
-import { createBrowserRouter, Navigate, Outlet, ScrollRestoration } from 'react-router-dom'
+import { createBrowserRouter, Outlet, ScrollRestoration } from 'react-router-dom'
 import { RouteError } from './ErrorBoundary'
 import { UserDtoRoleEnum } from '@api'
 import { RequireAuth } from './guards/RequireAuth'
@@ -31,6 +31,8 @@ export const router = wrapCreateBrowserRouter(createBrowserRouter)([
       </div>
     ),
     children: [
+      { path: '/', lazy: page(() => import('@/routes/home')) },
+      { path: '/terms', lazy: page(() => import('@/routes/terms')) },
       {
         element: <AuthLayout />,
         children: [
@@ -45,7 +47,6 @@ export const router = wrapCreateBrowserRouter(createBrowserRouter)([
       {
         element: <RequireAuth />,
         children: [
-          { path: '/', element: <Navigate to="/gyms" replace /> },
           {
             element: <AppLayout />,
             children: [

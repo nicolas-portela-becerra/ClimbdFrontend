@@ -1,6 +1,7 @@
 import type { Gender, UserGymRoleDto } from '@api'
-import { ResponseError, type AuthResponse, type UserDto } from '@api'
+import type { AuthResponse, UserDto } from '@api'
 import { publicAuthApi, registerAuthHandlers, usersApi, type RefreshOutcome } from '@/api/client'
+import { apiErrorKind } from '@/shared/lib/apiError'
 import { REFRESH_TOKEN_KEY, tokenStore } from './tokenStore'
 
 export type SessionChange = {
@@ -60,8 +61,8 @@ async function doRefresh(): Promise<RefreshOutcome> {
     start(await publicAuthApi.authRefresh({ refreshRequest: { refreshToken } }))
     return 'ok'
   } catch (error) {
-    // A response from the server means the token was rejected; anything else means we could not reach it.
-    if (error instanceof ResponseError) {
+    // Only a 401 means the token was rejected; after a 429, a 5xx or a network error it is still valid.
+    if (apiErrorKind(error) === 'unauthorized') {
       tokenStore.clear()
       return 'invalid'
     }
@@ -98,7 +99,8 @@ subscribeSession(({ user, gymRoles }) => {
 })
 
 // Fetches the user and their per-gym roles from the server, without touching the tokens. Used after a
-// role change (adding/removing staff) so the controls update without waiting for the next refresh.
+// role change (adding/removing staff) or a new default gym, so the UI updates without waiting for the
+// next refresh.
 export async function refreshRoles(): Promise<void> {
   try {
     const { user, gymRoles } = await usersApi.getCurrentUser()
